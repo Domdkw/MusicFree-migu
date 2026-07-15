@@ -77,3 +77,30 @@ declare namespace IArtist {
     [k: string | number]: any;
   }
 }
+
+declare namespace IMusicSheet {
+  interface IMusicSheetItem {
+    // 媒体来源
+    platform?: string;
+    // 媒体ID
+    id: string;
+    /** 作者 */
+    artist: string;
+    /** 歌曲标题 */
+    title: string;
+    /** 时长(s) */
+    duration?: number;
+    /** 专辑名 */
+    album?: string;
+    /** 专辑封面图 */
+    artwork?: string;
+    /** 默认音源 */
+    url?: string;
+    /** 歌词URL */
+    lrc?: string;
+    /** 歌词文本 */
+    rawLrc?: string;
+    // 其他，你可以在这里扩展你自己的字段
+    //[k: string | number]: any;
+  }
+}
