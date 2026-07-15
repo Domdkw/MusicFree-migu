@@ -3,11 +3,10 @@
   "version": "1.0.0",
   "description": "MusicFree插件",
   "main": "dist/plugin.js",
-  "type": "commonjs",
   "scripts": {
     "serve": "http-server .",
     "build:json": "tsc & node ./src/generate.js",
-    "build": "esbuild ./plugins/index.js --bundle --outfile=dist/migu-plugin.js --format=cjs --platform=node"
+    "build": "node ./esbuild.config.js"
   },
   "keywords": [],
   "author": {
@@ -23,6 +22,7 @@
     "cheerio": "^1.0.0-rc.12",
     "crypto-js": "^4.1.1",
     "dayjs": "^1.11.4",
+    "esbuild": "^0.28.1",
     "form-data": "^4.0.1",
     "he": "^1.2.0",
     "http-server": "^14.1.1",
@@ -32,10 +32,9 @@
     "typescript": "^4.9.4"
   },
   "dependencies": {
-    "esbuild": "^0.28.1",
-    "migu-api-enhanced": "^2.2.1"
+    "migu-api-enhanced": "^2.3.0"
   },
   "allowScripts": {
-    "esbuild": false
+    "esbuild": true
   }
 }
