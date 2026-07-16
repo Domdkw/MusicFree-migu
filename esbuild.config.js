@@ -8,7 +8,8 @@ esbuild.build({
     platform: "node",
     target: "node16",
     bundle: true,
-    minify: false,
+    minify: true,
     external: ['axios'],
+    minifyIdentifiers: true,
 });
 
