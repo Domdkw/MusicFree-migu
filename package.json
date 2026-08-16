@@ -6,7 +6,7 @@
   "scripts": {
     "serve": "http-server .",
     "build:json": "tsc & node ./src/generate.js",
-    "build": "node ./esbuild.config.js"
+    "build": "node ./esbuild.config.js && npx babel dist/migu-plugin.js -o dist/migu-plugin.js"
   },
   "keywords": [],
   "author": {
@@ -15,6 +15,9 @@
   },
   "license": "GPL",
   "devDependencies": {
+    "@babel/cli": "^7.23.0",
+    "@babel/core": "^7.23.0",
+    "@babel/preset-env": "^7.23.0",
     "@types/crypto-js": "^4.1.1",
     "@types/he": "^1.1.2",
     "esbuild": "^0.28.1",
