@@ -1,12 +1,16 @@
 import axios from "axios";
 import { getComment as miguComment } from '../modules/comment';
-import { getRecommendPlaylist as miguRecommendPlaylist } from '../modules/recommend_playlist';
+import { searchPlaylist as miguSearchPlaylist } from '../modules/search_playlist';
 import { getLyric as miguLyric } from '../modules/lyric';
 import { matchPlaylist as miguMatchPlaylist } from "../modules/playlist_match";
 import { getUrlH5V24 } from "../modules/url_h5v2.4";
 import { getRankIndex as miguRankIndex } from "../modules/rank_index";
 import { getRankInfo as miguRankDetail } from "../modules/rank_info";
 import { getPlaylistSong as miguMusicSheet } from "../modules/playlist_song";
+import { searchLrc as miguSearchLrc } from "../modules/search_lrc";
+import { getSquareTag as miguSheetTags } from "../modules/playlist_square_tag";
+import { getSquareListByTag } from "../modules/playlist_square_listByTag";
+import { getResourceInfo } from "../modules/resourceinfo";
 
 
 const pageSize = 20;
@@ -48,7 +52,30 @@ function formatMusicItem(it: any) {
     playNumDesc: it.playNumDesc,
   };
 }
-
+async function searchPlaylist(query: string, page: number) {
+    const res = await miguSearchPlaylist(query, page);
+    const list = res.data.items.map(function(it: any) {
+        const item = it.musicList;
+        return {
+            platform: 'migu',
+            id: item.musicListId,
+            artist: item.ownerName,
+            title: item.title,
+            artwork: item.originalImgUrl,
+        }
+    });
+    return {data: list, isEnd: !res.data.hasNext};
+}
+async function searchLrc(query: string, page: number) {
+    const res = await miguSearchLrc(query, page);
+    const list = res.data.items.map(function(it: any) {
+        const item = it.song;
+        const artistNameList = item.singerList.map(function(t: any) {return t.name;});
+        item.artistNames = artistNameList.join("/");
+        return formatMusicItem(item);
+    });
+    return {data: list, isEnd: !res.data.hasNext};
+}
 // 搜索专辑
 async function searchAlbum(query: string, page: number) {
     const res = (await axios.get(`http://app.c.nf.migu.cn/bmw/search/album/v1.0?pageNo=${page}&text=${query}`)).data;
@@ -233,11 +260,115 @@ async function getTopListDetail(topListItem: any) {
   }
 }
 
+async function getRecommendSheetTags() {
+  const res = await miguSheetTags(true);
+  const pinned = res.data.contentItemList.map(function(it: any) {
+    return {title: it.tagName, id: it.tagId};
+  });
+  const moreTag = res.data.moreTag.map(function(it: any) {
+    const title = it.title;
+    const data = it.tagList.map(function(t: any) {
+      return {title: t.tagName, id: t.tagId};
+    });
+    return {title, data};
+  });
+  return {pinned, data:moreTag}
+}
+
+async function getRecommendSheetsByTag(tagItem: any, page: number) {
+    let defaultTagId
+    if (!tagItem.id) {
+        const tags = await miguSheetTags(false);
+        defaultTagId = tags?.data.contentItemList[0].tagId;
+    }
+
+    const res = await getSquareListByTag(tagItem.id || defaultTagId, page || 1);
+    console.log(res);
+    if (!res) {
+        return {isEnd: true,musicList: []};
+    }
+    return {
+      isEnd: !res.data.hasNext,
+      data: res.data.contentItemList.map(function(it: any) {
+        it.playDesc = it.playNum;
+        if(it.playDesc.includes('万')) {
+          it.playNum = Number(it.playDesc.split('万')[0]) * 10000;
+        }else if(it.playDesc.includes('千')){
+          it.playNum = Number(it.playDesc.split('千')[0]) * 1000;
+        }else{
+          it.playNum = Number(it.playDesc);
+        }
+        return {
+            platform: "migu",
+            id: it.playlistId,
+            title: it.title,
+            artwork: it.imageUrl,
+            playCount: it.playNum,
+        };
+    }) || []};
+}
+
+async function importMusicSheet(urlLike: string) {
+    if (!urlLike.startsWith("http://") && !urlLike.startsWith("https://")) {
+        return [];
+    }
+    const res = await miguMatchPlaylist(urlLike);
+    if (res.data.successCount === 0) {
+        return [];
+    }
+    const contents = res.data.haveCopyrightSongs.map(function(it: any) {
+        return it.contentId;
+    }).join(',') || '';
+    //console.log(contents);
+    if (!contents) {
+        return [];
+    }
+    const resinfo = await getResourceInfo(contents);
+    if (!resinfo.data) {
+        return [];
+    }
+    return resinfo.data.map(function(it: any) {
+        it.artistNames = it.singerList.map(function(t: any) {
+            return t.name;
+        }).join("/");
+        return formatMusicItem(it);
+    });
+}
+
+async function getMusicComments(musicItem: any) {
+  const res = await miguComment(musicItem.id);
+  if (!res.data.hotComments) {
+    return {isEnd: true, data: []};
+  }
+  return {
+    isEnd: res.data.hotComments.length < 20, // 每页20条
+    data: res.data.hotComments.map(function(it: any) {
+      return {
+        id: it.commentId,
+        nickName: it.user.nickName,
+        avatar: it.user.middleIcon,
+        comment: it.commentInfo,
+        like: it.opNumItem.thumbNum,
+        replies: it.replyComments.map(function(t: any) {
+          return {
+            id: t.replyId,
+            nickName: t.user.nickName,
+            avatar: t.user.middleIcon,
+            comment: t.replyInfo,
+            like: t.haveThumb,
+          }
+        })
+      }
+    })
+  };
+}
+
+
 
 ///*
 module.exports = {
   platform: "Migu",
-  version: "0.1.1",
+  version: "0.2.0",
   author: 'Domdkw',
   primaryKey: ["id", "singerId", "albumId", "copyrightId", "resourceType", "toneFlag", 'totalCount'],
   cacheControl: "cache",
@@ -251,6 +382,10 @@ module.exports = {
       return await searchAlbum(query, page);
     } else if (type === "artist") {
       return await searchSinger(query, page);
+    } else if (type === "sheet") {
+      return await searchPlaylist(query, page);
+    } else if (type === "lyric") {
+      return await searchLrc(query, page);
     }
 
     return {
@@ -265,6 +400,10 @@ module.exports = {
   getTopLists,
   getTopListDetail,
   getMusicSheetInfo,
+  getRecommendSheetTags,
+  getRecommendSheetsByTag,
+  importMusicSheet,
+  getMusicComments,
 };
 //*/
-//console.log(await getTopListDetail({id: '27186466', page: 1}))
+//console.log(await importMusicSheet('https://t1.kugou.com/7LAal80G3V2'))
