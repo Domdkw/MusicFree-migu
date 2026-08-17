@@ -1105,7 +1105,7 @@ function _yt() {
 }
 module.exports = {
   platform: "Migu",
-  version: "0.1.1",
+  version: "0.2.0",
   author: "Domdkw",
   primaryKey: ["id", "singerId", "albumId", "copyrightId", "resourceType", "toneFlag", "totalCount"],
   cacheControl: "cache",
