@@ -198,7 +198,17 @@ function formatAlbumInfoItem(it: any) {
 
 async function getArtistWorks(artistItem: any, page: number, type: number) {
   const res = (await axios.get(`http://app.c.nf.migu.cn/bmw/singer/song/v1.0?pageNo=${page || 1}&singerId=${artistItem.id}&type=1`)).data;
-  const songList = res?.data?.contents?.[0]?.contents || [];
+  //检测ZJ-Singer-Song-Scroll
+  let songList = res?.data?.contents?.[0]?.contents || [];
+  for(let part of res?.data?.contents) {
+    if(part?.view === 'ZJ-Singer-Song-Scroll') {
+      songList = part.contents;
+      break;
+    }
+  }
+  if(!songList) {
+    return {isEnd: true, musicList: []};
+  }
   const list = songList.map(function(it: any) {
     const songItem = it.songItem;
     songItem.artistNames = songItem.singerList.map(function(t: any) {
@@ -336,30 +346,31 @@ async function importMusicSheet(urlLike: string) {
 }
 
 async function getMusicComments(musicItem: any) {
-  const res = await miguComment(musicItem.id);
+  const res = await miguComment(musicItem.id, 2, 50);
   if (!res.data.hotComments) {
     return {isEnd: true, data: []};
   }
+  function formatCommentItem(it: any) {
+    return {
+      id: it.commentId,
+      nickName: it.user.nickName,
+      avatar: it.user.middleIcon,
+      comment: it.commentInfo,
+      like: it.opNumItem.thumbNum,
+      replies: it?.replyComments?.map(function(t: any) {
+        return {
+          id: t.replyId,
+          nickName: t.user.nickName,
+          avatar: t.user.middleIcon,
+          comment: t.replyInfo,
+          like: t.haveThumb,
+        }
+      }) || []
+    }
+  }
   return {
-    isEnd: res.data.hotComments.length < 20, // 每页20条
-    data: res.data.hotComments.map(function(it: any) {
-      return {
-        id: it.commentId,
-        nickName: it.user.nickName,
-        avatar: it.user.middleIcon,
-        comment: it.commentInfo,
-        like: it.opNumItem.thumbNum,
-        replies: it.replyComments.map(function(t: any) {
-          return {
-            id: t.replyId,
-            nickName: t.user.nickName,
-            avatar: t.user.middleIcon,
-            comment: t.replyInfo,
-            like: t.haveThumb,
-          }
-        })
-      }
-    })
+    isEnd: true,
+    data: res.data.hotComments?.map(formatCommentItem).concat(res?.data?.comments?.map(formatCommentItem)) || []
   };
 }
 
@@ -368,7 +379,7 @@ async function getMusicComments(musicItem: any) {
 ///*
 module.exports = {
   platform: "Migu",
-  version: "0.2.0",
+  version: "0.2.1",
   author: 'Domdkw',
   primaryKey: ["id", "singerId", "albumId", "copyrightId", "resourceType", "toneFlag", 'totalCount'],
   cacheControl: "cache",
