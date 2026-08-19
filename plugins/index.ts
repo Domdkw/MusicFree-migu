@@ -11,6 +11,7 @@ import { searchLrc as miguSearchLrc } from "../modules/search_lrc";
 import { getSquareTag as miguSheetTags } from "../modules/playlist_square_tag";
 import { getSquareListByTag } from "../modules/playlist_square_listByTag";
 import { getResourceInfo } from "../modules/resourceinfo";
+import { getSingerAlbum as miguSingerAlbum } from "../modules/singer_album";
 
 
 const pageSize = 20;
@@ -196,7 +197,7 @@ function formatAlbumInfoItem(it: any) {
   };
 }
 
-async function getArtistWorks(artistItem: any, page: number, type: number) {
+async function getSingerSong(artistItem: any, page: number) {
   const res = (await axios.get(`http://app.c.nf.migu.cn/bmw/singer/song/v1.0?pageNo=${page || 1}&singerId=${artistItem.id}&type=1`)).data;
   //检测ZJ-Singer-Song-Scroll
   let songList = res?.data?.contents?.[0]?.contents || [];
@@ -219,6 +220,25 @@ async function getArtistWorks(artistItem: any, page: number, type: number) {
   return {
     isEnd: list.length < 20, // 假设每页20条
     data: list
+  };
+}
+
+async function getSingerAlbum(artistItem: any, page: number) {
+  const res = await miguSingerAlbum(artistItem.id, page || 1);
+  const contents = res?.data?.contents || [];
+  if (contents.length === 0) {
+    return {isEnd: true, data: []};
+  }
+  return {
+    isEnd: !res?.data.header?.hasNext,
+    data: contents.map(function(it: any) {
+      return {
+        id: it.resId,
+        title: it.txt,
+        artist: it.txt2,
+        artwork: it.img,
+      };
+    })
   };
 }
 
@@ -379,11 +399,12 @@ async function getMusicComments(musicItem: any) {
 ///*
 module.exports = {
   platform: "Migu",
-  version: "0.2.1",
+  version: "0.2.2",
   author: 'Domdkw',
   primaryKey: ["id", "singerId", "albumId", "copyrightId", "resourceType", "toneFlag", 'totalCount'],
   cacheControl: "cache",
   srcUrl: 'https://gitee.com/Domdkw/MusicFree-migu/raw/master/dist/migu-plugin.js',
+  supportedSearchType: ["music", "album", "sheet", "artist", "lyric"],
 
   async search(query: string, page: number, type: string) {
     query = encodeURIComponent(query);
@@ -406,7 +427,15 @@ module.exports = {
   },
   getMediaSource,
   getAlbumInfo,
-  getArtistWorks,
+  async getArtistWorks(artistItem: any, page: number, type: string){
+    if (type === "music") {
+      return await getSingerSong(artistItem, page);
+    } else if (type === "album") {
+      return await getSingerAlbum(artistItem, page);
+    }else{
+      return {isEnd: true, data: []};
+    }
+  },
   getLyric,
   getTopLists,
   getTopListDetail,
