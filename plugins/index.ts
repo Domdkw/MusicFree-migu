@@ -12,6 +12,7 @@ import { getSquareTag as miguSheetTags } from "../modules/playlist_square_tag";
 import { getSquareListByTag } from "../modules/playlist_square_listByTag";
 import { getResourceInfo } from "../modules/resourceinfo";
 import { getSingerAlbum as miguSingerAlbum } from "../modules/singer_album";
+import { getDAlbumSong as miguDalbumSong } from "../modules/dalbum_song";
 
 
 const pageSize = 20;
@@ -45,7 +46,7 @@ function formatMusicItem(it: any) {
     lrc: it.lrcUrl,
     // new
     singerList: it.singerList,
-    resourceType: it.resourceType,
+    resourceType: String(it.resourceType),
     mvId: it.mvId,
     ringToneId: it.ringToneId,
     ringCopyrightId: it.ringCopyrightId,
@@ -84,13 +85,25 @@ async function searchAlbum(query: string, page: number) {
     const hasNext = data.hasNext;
     const items = data.items;
     const list = items
-        .filter(function(i: any) {
-            // 过滤 dalbum
-            return i.album !== undefined;
-        })
         .map(function(i: any) {
-            const item = i.album;
-            return formatAlbumItem(item);
+            const type = Object.keys(i)[0];
+            if (type === 'album') {
+                const item = i.album;
+                return formatAlbumItem(item);
+            }else if (type === 'dalbum') {
+                const item = i.dalbum;
+                return {
+                    id: item.contentId,
+                    title: item.title,
+                    artist: item.singer,
+                    artistId: item.singerId,
+                    artwork: item.imgItems[0].img,
+                    date: item.publishDate,
+                    // new
+                    resourceType: String(item.resourceType), // need 5
+                    totalCount: item.totalCount,
+                };
+            }
         });
     return {data: list, isEnd: !hasNext};
 }
@@ -103,7 +116,7 @@ function formatAlbumItem(it: any) {
     artwork: it.imgItems[0].img,
     date: it.publishDate,
     // new
-    resourceType: it.resourceType,
+    resourceType: String(it.resourceType),// 2003
     totalCount: it.totalCount,
   };
 }
@@ -164,7 +177,7 @@ async function getMediaSource(musicItem: any, quality: string) {
 }
 
 //info
-async function getAlbumInfo(albumItem: any, page: number) {
+async function getAlbumSong(albumItem: any, page: number) {
   const res = (await axios.get(`http://app.c.nf.migu.cn/MIGUM3.0/resource/album/song/v2.0?albumId=${albumItem.id}&pageNo=${page || 1}`)).data;
   const songList = res?.data?.songList || [];
   const list = songList.map(function(it: any) {
@@ -191,7 +204,7 @@ function formatAlbumInfoItem(it: any) {
     lrc: it.lrcUrl,
     // new
     singerList: it.singerList,
-    resourceType: it.resourceType,
+    resourceType: String(it.resourceType),
     copyrightId: it.copyrightId,
   };
 }
@@ -236,6 +249,8 @@ async function getSingerAlbum(artistItem: any, page: number) {
         title: it.txt,
         artist: it.txt2,
         artwork: it.img,
+        // new
+        resourceType: String(it.resType === '1' ? '5' : '2003'),
       };
     })
   };
@@ -392,12 +407,25 @@ async function getMusicComments(musicItem: any) {
   };
 }
 
+async function getDalbumSong(dalbumItem: any, page: number) {
+  const res = await miguDalbumSong(dalbumItem.id);
+  return {
+    isEnd: true,
+    musicList: res?.data?.songList.map(function(it: any) {
+        it.artistNames = it.singerList.map(function(t: any) {
+            return t.name;
+        }).join("/");
+          return formatMusicItem(it);
+    }) || []
+  }
+}
+
 
 
 ///*
 module.exports = {
   platform: "咪咕",
-  version: "0.2.2",
+  version: "0.2.3",
   author: 'Domdkw',
   primaryKey: ["id", "singerId", "albumId", "copyrightId", "resourceType", "toneFlag", 'totalCount'],
   cacheControl: "cache",
@@ -430,7 +458,13 @@ module.exports = {
     };
   },
   getMediaSource,
-  getAlbumInfo,
+  async getAlbumInfo(albumItem: any, page: number) {
+    if (albumItem.resourceType === '2003') {
+      return await getAlbumSong(albumItem, page);
+    }else if (albumItem.resourceType === '5') {
+      return await getDalbumSong(albumItem, page);
+    }
+  },
   async getArtistWorks(artistItem: any, page: number, type: string){
     if (type === "music") {
       return await getSingerSong(artistItem, page);
@@ -450,4 +484,4 @@ module.exports = {
   getMusicComments,
 };
 //*/
-//console.log(await importMusicSheet('https://t1.kugou.com/7LAal80G3V2'))
+//console.log(await getDalbumSong({id: '600927015009001083'}, 1))
