@@ -58,7 +58,6 @@ async function searchPlaylist(query: string, page: number) {
     const list = res.data.items.map(function(it: any) {
         const item = it.musicList;
         return {
-            platform: 'migu',
             id: item.musicListId,
             artist: item.ownerName,
             title: item.title,
@@ -329,7 +328,6 @@ async function getRecommendSheetsByTag(tagItem: any, page: number) {
           it.playNum = Number(it.playDesc);
         }
         return {
-            platform: "migu",
             id: it.playlistId,
             title: it.title,
             artwork: it.imageUrl,
@@ -398,13 +396,19 @@ async function getMusicComments(musicItem: any) {
 
 ///*
 module.exports = {
-  platform: "Migu",
+  platform: "咪咕",
   version: "0.2.2",
   author: 'Domdkw',
   primaryKey: ["id", "singerId", "albumId", "copyrightId", "resourceType", "toneFlag", 'totalCount'],
   cacheControl: "cache",
   srcUrl: 'https://gitee.com/Domdkw/MusicFree-migu/raw/master/dist/migu-plugin.js',
   supportedSearchType: ["music", "album", "sheet", "artist", "lyric"],
+  hints: {
+    // 导入歌单浮层上的提示
+    importMusicSheet: [
+      "若只导入了部分歌曲，代表咪咕音乐没有此歌曲的版权，无法播放。其他问题请咨询560952574",
+    ]
+  },
 
   async search(query: string, page: number, type: string) {
     query = encodeURIComponent(query);

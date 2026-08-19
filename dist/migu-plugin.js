@@ -145,7 +145,7 @@ var L = /*#__PURE__*/function () {
   };
 }();
 var y = f(require("axios")),
-  v = /*#__PURE__*/function () {
+  S = /*#__PURE__*/function () {
     var _ref7 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5(t) {
       var n, e, r, a, s;
       return _regenerator().w(function (_context5) {
@@ -214,11 +214,11 @@ var y = f(require("axios")),
         }
       }, _callee5);
     }));
-    return function v(_x7) {
+    return function S(_x7) {
       return _ref7.apply(this, arguments);
     };
   }();
-var S = /*#__PURE__*/function () {
+var v = /*#__PURE__*/function () {
   var _ref8 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6(t) {
     return _regenerator().w(function (_context6) {
       while (1) switch (_context6.n) {
@@ -231,7 +231,7 @@ var S = /*#__PURE__*/function () {
       }
     }, _callee6);
   }));
-  return function S(_x8) {
+  return function v(_x8) {
     return _ref8.apply(this, arguments);
   };
 }();
@@ -601,7 +601,6 @@ function _tt() {
             data: e.data.items.map(function (a) {
               var s = a.musicList;
               return {
-                platform: "migu",
                 id: s.musicListId,
                 artist: s.ownerName,
                 title: s.title,
@@ -948,7 +947,7 @@ function _lt() {
       while (1) switch (_context26.n) {
         case 0:
           _context26.n = 1;
-          return v(t.id);
+          return S(t.id);
         case 1:
           n = _context26.v;
           if (!n.success) {
@@ -1093,7 +1092,6 @@ function _yt() {
             isEnd: !r.data.hasNext,
             data: r.data.contentItemList.map(function (a) {
               return a.playDesc = a.playNum, a.playDesc.includes("\u4E07") ? a.playNum = Number(a.playDesc.split("\u4E07")[0]) * 1e4 : a.playDesc.includes("\u5343") ? a.playNum = Number(a.playDesc.split("\u5343")[0]) * 1e3 : a.playNum = Number(a.playDesc), {
-                platform: "migu",
                 id: a.playlistId,
                 title: a.title,
                 artwork: a.imageUrl,
@@ -1125,7 +1123,7 @@ function _ht() {
           return _context31.a(2, []);
         case 1:
           _context31.n = 2;
-          return S(t);
+          return v(t);
         case 2:
           n = _context31.v;
           if (!(n.data.successCount === 0)) {
@@ -1208,13 +1206,16 @@ function _bt() {
   return _bt.apply(this, arguments);
 }
 module.exports = {
-  platform: "Migu",
+  platform: "\u54AA\u5495",
   version: "0.2.2",
   author: "Domdkw",
   primaryKey: ["id", "singerId", "albumId", "copyrightId", "resourceType", "toneFlag", "totalCount"],
   cacheControl: "cache",
   srcUrl: "https://gitee.com/Domdkw/MusicFree-migu/raw/master/dist/migu-plugin.js",
   supportedSearchType: ["music", "album", "sheet", "artist", "lyric"],
+  hints: {
+    importMusicSheet: ["\u82E5\u53EA\u5BFC\u5165\u4E86\u90E8\u5206\u6B4C\u66F2\uFF0C\u4EE3\u8868\u54AA\u5495\u97F3\u4E50\u6CA1\u6709\u6B64\u6B4C\u66F2\u7684\u7248\u6743\uFF0C\u65E0\u6CD5\u64AD\u653E\u3002\u5176\u4ED6\u95EE\u9898\u8BF7\u54A8\u8BE2560952574"]
+  },
   search: function search(t, n, e) {
     return _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee14() {
       var _t, _t2, _t3, _t4, _t5;
