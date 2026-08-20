@@ -25,7 +25,8 @@
     "typescript": "^4.9.4"
   },
   "dependencies": {
-    "axios": "^0.27.2"
+    "axios": "^0.27.2",
+    "migu-api-enhanced": "^2.27.0"
   },
   "allowScripts": {
     "esbuild": true

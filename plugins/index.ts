@@ -1,18 +1,20 @@
 import axios from "axios";
-import { getComment as miguComment } from '../modules/comment';
-import { searchPlaylist as miguSearchPlaylist } from '../modules/search_playlist';
-import { getLyric as miguLyric } from '../modules/lyric';
-import { matchPlaylist as miguMatchPlaylist } from "../modules/playlist_match";
-import { getUrlH5V24 } from "../modules/url_h5v2.4";
-import { getRankIndex as miguRankIndex } from "../modules/rank_index";
-import { getRankInfo as miguRankDetail } from "../modules/rank_info";
-import { getPlaylistSong as miguMusicSheet } from "../modules/playlist_song";
-import { searchLrc as miguSearchLrc } from "../modules/search_lrc";
-import { getSquareTag as miguSheetTags } from "../modules/playlist_square_tag";
-import { getSquareListByTag } from "../modules/playlist_square_listByTag";
-import { getResourceInfo } from "../modules/resourceinfo";
-import { getSingerAlbum as miguSingerAlbum } from "../modules/singer_album";
-import { getDAlbumSong as miguDalbumSong } from "../modules/dalbum_song";
+import { 
+  getComment as miguComment,
+  searchPlaylist as miguSearchPlaylist,
+  getLyric as miguLyric,
+  matchPlaylist as miguMatchPlaylist,
+  getUrlH5V24,
+  getRankIndex as miguRankIndex,
+  getRankInfo as miguRankDetail,
+  getPlaylistSong as miguMusicSheet,
+  searchLrc as miguSearchLrc,
+  getSquareTag as miguSheetTags,
+  getSquareListByTag,
+  getSongInfo as miguSongInfo,
+  getSingerAlbum as miguSingerAlbum,
+  getDAlbumSong as miguDalbumSong,
+} from 'migu-api-enhanced';
 
 
 const pageSize = 20;
@@ -366,7 +368,7 @@ async function importMusicSheet(urlLike: string) {
     if (!contents) {
         return [];
     }
-    const resinfo = await getResourceInfo(contents);
+    const resinfo = await miguSongInfo(contents);
     if (!resinfo.data) {
         return [];
     }
