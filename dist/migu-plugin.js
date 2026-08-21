@@ -6148,7 +6148,7 @@ function _Ga() {
 }
 module.exports = {
   platform: "\u54AA\u5495",
-  version: "0.2.3",
+  version: "0.2.4",
   author: "Domdkw",
   primaryKey: ["id", "singerId", "albumId", "copyrightId", "resourceType", "toneFlag", "totalCount"],
   cacheControl: "cache",
