@@ -5861,7 +5861,7 @@ function _Da() {
       while (1) switch (_context158.n) {
         case 0:
           _context158.n = 1;
-          return z(e.id);
+          return z(e.id, "lrc,trc");
         case 1:
           t = _context158.v;
           if (!t.success) {
@@ -5869,7 +5869,8 @@ function _Da() {
             break;
           }
           return _context158.a(2, {
-            rawLrc: (t == null ? void 0 : t.lrc) || ""
+            rawLrc: (t == null ? void 0 : t.lrc) || "",
+            translation: (t == null ? void 0 : t.trc) || void 0
           });
         case 2:
           return _context158.a(2);

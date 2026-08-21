@@ -271,10 +271,11 @@ async function getMusicSheetInfo(musicSheetItem: any, page: number) {
 }
 
 async function getLyric(musicItem: any) {
-  const res = await miguLyric(musicItem.id);
+  const res = await miguLyric(musicItem.id, 'lrc,trc');
   if (res.success) {
     return {
-      rawLrc: res?.lrc || ''
+      rawLrc: res?.lrc || '',
+      translation: res?.trc || undefined
     };
   }
 }
