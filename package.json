@@ -26,7 +26,8 @@
   },
   "dependencies": {
     "axios": "^0.27.2",
-    "migu-api-enhanced": "^2.27.1"
+    "buffer": "^6.0.3",
+    "migu-api-enhanced": "^2.27.2"
   },
   "allowScripts": {
     "esbuild": true

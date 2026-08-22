@@ -7,6 +7,8 @@
           "esmodules": false,
           "android": "6.0"
         },
+        //"useBuiltIns": "usage",
+        //"corejs": 3,
         "useBuiltIns": false,
         "modules": false
       }

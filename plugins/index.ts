@@ -15,6 +15,7 @@ import {
   getSingerAlbum as miguSingerAlbum,
   getDAlbumSong as miguDalbumSong,
 } from 'migu-api-enhanced';
+//import { getLyric as miguLyric } from "../modules/lyric";
 
 
 const pageSize = 20;
