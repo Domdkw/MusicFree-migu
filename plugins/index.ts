@@ -354,8 +354,8 @@ async function getDalbumSong(dalbumItem: any, page: number) {
 
 ///*
 module.exports = {
-  platform: "咪咕",
-  version: "0.2.4",
+  platform: "咪咕音乐",
+  version: "0.2.5",
   author: 'Domdkw',
   primaryKey: ["id", "singerId", "albumId", "copyrightId", "resourceType", "toneFlag", 'totalCount'],
   cacheControl: "cache",
