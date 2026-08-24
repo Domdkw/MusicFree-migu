@@ -1,8 +1,6 @@
 import axios from "axios";
 import { 
-  getComment as miguComment,
   searchPlaylist as miguSearchPlaylist,
-  getLyric as miguLyric,
   matchPlaylist as miguMatchPlaylist,
   getUrlH5V24,
   getRankIndex as miguRankIndex,
@@ -17,6 +15,8 @@ import {
 } from 'migu-api-enhanced';
 //import { getLyric as miguLyric } from "../modules/lyric";
 
+import { formatAlbumInfoItem, formatMusicItem } from './format';
+import { getMusicComments, getLyric } from './publicMethod';
 
 const pageSize = 20;
 
@@ -36,26 +36,6 @@ async function searchMusic(query: string, page: number) {
         return formatMusicItem(item);
     });
     return {data: list, isEnd: !hasNext};
-}
-function formatMusicItem(it: any) {
-  return {
-    id: it.contentId,
-    title: it.songName,
-    artist: it.artistNames,
-    album: it.album,
-    duration: it.duration,
-    artwork: 'https://d.musicapp.migu.cn' + it.img3,
-    albumId: it.albumId,
-    lrc: it.lrcUrl,
-    // new
-    singerList: it.singerList,
-    resourceType: String(it.resourceType),
-    mvId: it.mvId,
-    ringToneId: it.ringToneId,
-    ringCopyrightId: it.ringCopyrightId,
-    copyrightId: it.copyrightId,
-    playNumDesc: it.playNumDesc,
-  };
 }
 async function searchPlaylist(query: string, page: number) {
     const res = await miguSearchPlaylist(query, page);
@@ -191,24 +171,8 @@ async function getAlbumSong(albumItem: any, page: number) {
     return formatAlbumInfoItem(item);
   });
   return {
-    isEnd: true, // 专辑歌曲通常一次性返回
+    isEnd: page*50 >= res?.data?.totalCount || 0, // 专辑歌曲通常一次性返回
     musicList: list
-  };
-}
-function formatAlbumInfoItem(it: any) {
-  return {
-    id: it.contentId,
-    title: it.songName,
-    artist: it.artistNames,
-    album: it.album,
-    duration: it.duration,
-    artwork: it.img3,
-    albumId: it.albumId,
-    lrc: it.lrcUrl,
-    // new
-    singerList: it.singerList,
-    resourceType: String(it.resourceType),
-    copyrightId: it.copyrightId,
   };
 }
 
@@ -271,15 +235,6 @@ async function getMusicSheetInfo(musicSheetItem: any, page: number) {
   }
 }
 
-async function getLyric(musicItem: any) {
-  const res = await miguLyric(musicItem.id, 'lrc,trc');
-  if (res.success) {
-    return {
-      rawLrc: res?.lrc || '',
-      translation: res?.trc || undefined
-    };
-  }
-}
 async function getTopLists() {
   const res = await miguRankIndex();
   return res.data.contents.map(function(it: any) {
@@ -380,35 +335,6 @@ async function importMusicSheet(urlLike: string) {
         }).join("/");
         return formatMusicItem(it);
     });
-}
-
-async function getMusicComments(musicItem: any) {
-  const res = await miguComment(musicItem.id, 2, 50);
-  if (!res.data.hotComments) {
-    return {isEnd: true, data: []};
-  }
-  function formatCommentItem(it: any) {
-    return {
-      id: it.commentId,
-      nickName: it.user.nickName,
-      avatar: it.user.middleIcon,
-      comment: it.commentInfo,
-      like: it.opNumItem.thumbNum,
-      replies: it?.replyComments?.map(function(t: any) {
-        return {
-          id: t.replyId,
-          nickName: t.user.nickName,
-          avatar: t.user.middleIcon,
-          comment: t.replyInfo,
-          like: t.haveThumb,
-        }
-      }) || []
-    }
-  }
-  return {
-    isEnd: true,
-    data: res.data.hotComments?.map(formatCommentItem).concat(res?.data?.comments?.map(formatCommentItem)) || []
-  };
 }
 
 async function getDalbumSong(dalbumItem: any, page: number) {
