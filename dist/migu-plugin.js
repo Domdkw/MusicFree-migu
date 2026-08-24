@@ -10,24 +10,24 @@ function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-var __create = Object.create;
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __getProtoOf = Object.getPrototypeOf;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = function __copyProps(to, from, except, desc) {
-  if (from && _typeof(from) === "object" || typeof from === "function") {
-    var _iterator = _createForOfIteratorHelper(__getOwnPropNames(from)),
+var Q = Object.create;
+var I = Object.defineProperty;
+var j = Object.getOwnPropertyDescriptor;
+var B = Object.getOwnPropertyNames;
+var V = Object.getPrototypeOf,
+  _ = Object.prototype.hasOwnProperty;
+var H = function H(e, t, a, r) {
+  if (t && _typeof(t) == "object" || typeof t == "function") {
+    var _iterator = _createForOfIteratorHelper(B(t)),
       _step;
     try {
       var _loop = function _loop() {
-        var key = _step.value;
-        if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
+        var n = _step.value;
+        !_.call(e, n) && n !== a && I(e, n, {
           get: function get() {
-            return from[key];
+            return t[n];
           },
-          enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+          enumerable: !(r = j(t, n)) || r.enumerable
         });
       };
       for (_iterator.s(); !(_step = _iterator.n()).done;) {
@@ -39,942 +39,840 @@ var __copyProps = function __copyProps(to, from, except, desc) {
       _iterator.f();
     }
   }
-  return to;
+  return e;
 };
-var __toESM = function __toESM(mod, isNodeMode, target) {
-  return target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-  // If the importer is in node compatibility mode or this is not an ESM
-  // file that has been converted to a CommonJS file using a Babel-
-  // compatible transform (i.e. "__esModule" has not been set), then set
-  // "default" to the CommonJS "module.exports" for node compatibility.
-  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", {
-    value: mod,
-    enumerable: true
-  }) : target, mod);
+var g = function g(e, t, a) {
+  return a = e != null ? Q(V(e)) : {}, H(t || !e || !e.__esModule ? I(a, "default", {
+    value: e,
+    enumerable: !0
+  }) : a, e);
 };
-
-// plugins/index.ts
-var import_axios6 = __toESM(require("axios"));
-
-// node_modules/migu-api-enhanced/dist/chunk-QTK2O5KQ.mjs
-var qualityList = ["LQ", "PQ", "HQ", "SQ", "ZQ24", "ZQ32", "Z3D", "3D60"];
-var e = encodeURI;
-var toneUrl = {
-  "LQ": e("\u5168\u66F2\u8BD5\u542C/Mp3_64_22_16"),
-  "PQ": e("\u6807\u6E05\u9AD8\u6E05/MP3_128_16_Stero"),
-  "HQ": e("\u6807\u6E05\u9AD8\u6E05/MP3_320_16_Stero"),
-  "SQ": e("\u6B4C\u66F2\u4E0B\u8F7D/flac"),
-  "ZQ24": e("\u6B4C\u66F2\u4E0B\u8F7D/flac_24bit"),
-  "ZQ32": e("\u6B4C\u66F2\u4E0B\u8F7D/wav_32bit"),
-  "Z3D": e("\u6B4C\u66F2\u4E0B\u8F7D/wav_3d"),
-  "3D60": e("\u6B4C\u66F2\u4E0B\u8F7D/wav_3d_60s")
-  //3D 60s 试听
-};
-var toneUrlList = Object.entries(toneUrl);
-var toneFormat = {
-  "LQ": ".mp3",
-  "PQ": ".mp3",
-  "HQ": ".mp3",
-  "SQ": ".flac",
-  "ZQ24": ".flac",
-  "ZQ32": ".wav",
-  "Z3D": ".wav",
-  "3D60": ".wav"
-};
-function isQuality(quality) {
-  return qualityList.includes(quality);
+var y = g(require("axios"));
+var q = ["LQ", "PQ", "HQ", "SQ", "ZQ24", "ZQ32", "Z3D", "3D60"],
+  d = encodeURI,
+  v = {
+    LQ: d("\u5168\u66F2\u8BD5\u542C/Mp3_64_22_16"),
+    PQ: d("\u6807\u6E05\u9AD8\u6E05/MP3_128_16_Stero"),
+    HQ: d("\u6807\u6E05\u9AD8\u6E05/MP3_320_16_Stero"),
+    SQ: d("\u6B4C\u66F2\u4E0B\u8F7D/flac"),
+    ZQ24: d("\u6B4C\u66F2\u4E0B\u8F7D/flac_24bit"),
+    ZQ32: d("\u6B4C\u66F2\u4E0B\u8F7D/wav_32bit"),
+    Z3D: d("\u6B4C\u66F2\u4E0B\u8F7D/wav_3d"),
+    "3D60": d("\u6B4C\u66F2\u4E0B\u8F7D/wav_3d_60s")
+  },
+  k = Object.entries(v),
+  b = {
+    LQ: ".mp3",
+    PQ: ".mp3",
+    HQ: ".mp3",
+    SQ: ".flac",
+    ZQ24: ".flac",
+    ZQ32: ".wav",
+    Z3D: ".wav",
+    "3D60": ".wav"
+  };
+function f(e) {
+  return q.includes(e);
 }
-function getQuality(url) {
-  var tone = "";
-  if (!tone) {
-    for (var i = 0; i < toneUrlList.length; i++) {
-      var _toneUrlList$i = _slicedToArray(toneUrlList[i], 2),
-        key = _toneUrlList$i[0],
-        value = _toneUrlList$i[1];
-      if (url.includes(value)) {
-        tone = key;
-        break;
-      }
+function J(e) {
+  var t = "";
+  if (!t) for (var a = 0; a < k.length; a++) {
+    var _k$a = _slicedToArray(k[a], 2),
+      r = _k$a[0],
+      n = _k$a[1];
+    if (e.includes(n)) {
+      t = r;
+      break;
     }
   }
-  return tone;
+  return t;
 }
-function changeQuality(url, quality, originalQuality) {
-  var splitQuery = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : true;
-  var originalTone = isQuality(originalQuality) ? originalQuality : getQuality(url);
-  if (splitQuery) {
-    url = url.split("?")[0];
-  }
-  if (!isQuality(quality) || !isQuality(originalTone)) {
-    return url;
-  } else {
-    return url.replace(toneUrl[originalTone], toneUrl[quality]).replace(toneFormat[originalTone], toneFormat[quality]);
-  }
+function T(e, t, a) {
+  var r = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : !0;
+  var n = f(a) ? a : J(e);
+  return r && (e = e.split("?")[0]), !f(t) || !f(n) ? e : e.replace(v[n], v[t]).replace(b[n], b[t]);
 }
-
-// node_modules/migu-api-enhanced/dist/chunk-H6YB76CZ.mjs
-var import_axios = __toESM(require("axios"), 1);
-var _fetch = /*#__PURE__*/function () {
-  var _ref = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(url, init) {
-    var method, headersRaw, headers, axiosConfig;
-    return _regenerator().w(function (_context) {
-      while (1) switch (_context.n) {
-        case 0:
-          method = ((init == null ? void 0 : init.method) || "GET").toUpperCase();
-          headersRaw = init == null ? void 0 : init.headers;
-          headers = {};
-          if (headersRaw) {
-            if (headersRaw instanceof Headers) {
-              headersRaw.forEach(function (value, key) {
-                headers[key] = value;
-              });
-            } else if (Array.isArray(headersRaw)) {
-              headersRaw.forEach(function (_ref2) {
-                var _ref3 = _slicedToArray(_ref2, 2),
-                  key = _ref3[0],
-                  value = _ref3[1];
-                headers[key] = value;
-              });
-            } else {
-              headers = headersRaw;
-            }
-          }
-          axiosConfig = {
-            url: url,
-            method: method,
-            headers: headers,
-            params: init == null ? void 0 : init.params,
-            maxRedirects: init == null ? void 0 : init.maxRedirects,
-            data: init == null ? void 0 : init.body
-          };
-          if (init == null ? void 0 : init.signal) {
-            axiosConfig.signal = init.signal;
-          }
-          _context.n = 1;
-          return (0, import_axios.default)(axiosConfig);
-        case 1:
-          return _context.a(2, _context.v);
-      }
-    }, _callee);
-  }));
-  return function _fetch(_x, _x2) {
-    return _ref.apply(this, arguments);
-  };
-}();
-var h5fetch = /*#__PURE__*/function () {
-  var _ref4 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(url, init) {
-    var response;
-    return _regenerator().w(function (_context2) {
-      while (1) switch (_context2.n) {
-        case 0:
-          _context2.n = 1;
-          return _fetch(url, init);
-        case 1:
-          response = _context2.v;
-          return _context2.a(2, response.data);
-      }
-    }, _callee2);
-  }));
-  return function h5fetch(_x3, _x4) {
-    return _ref4.apply(this, arguments);
-  };
-}();
-
-// node_modules/migu-api-enhanced/dist/index.mjs
-var import_axios2 = __toESM(require("axios"), 1);
-var import_axios3 = __toESM(require("axios"), 1);
-var import_axios4 = __toESM(require("axios"), 1);
-var import_axios5 = __toESM(require("axios"), 1);
-var searchPlaylist = /*#__PURE__*/function () {
-  var _ref5 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(text) {
-    var page,
-      typeOrder,
+var S = g(require("axios"), 1);
+var z = /*#__PURE__*/function () {
+    var _ref = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(e, t) {
+      var a, r, n, s;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.n) {
+          case 0:
+            a = ((t == null ? void 0 : t.method) || "GET").toUpperCase(), r = t == null ? void 0 : t.headers, n = {};
+            r && (r instanceof Headers ? r.forEach(function (c, o) {
+              n[o] = c;
+            }) : Array.isArray(r) ? r.forEach(function (_ref2) {
+              var _ref3 = _slicedToArray(_ref2, 2),
+                c = _ref3[0],
+                o = _ref3[1];
+              n[c] = o;
+            }) : n = r);
+            s = {
+              url: e,
+              method: a,
+              headers: n,
+              params: t == null ? void 0 : t.params,
+              maxRedirects: t == null ? void 0 : t.maxRedirects,
+              data: t == null ? void 0 : t.body
+            };
+            t != null && t.signal && (s.signal = t.signal);
+            _context.n = 1;
+            return (0, S.default)(s);
+          case 1:
+            return _context.a(2, _context.v);
+        }
+      }, _callee);
+    }));
+    return function z(_x, _x2) {
+      return _ref.apply(this, arguments);
+    };
+  }(),
+  p = /*#__PURE__*/function () {
+    var _ref4 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(e, t) {
+      return _regenerator().w(function (_context2) {
+        while (1) switch (_context2.n) {
+          case 0:
+            _context2.n = 1;
+            return z(e, t);
+          case 1:
+            return _context2.a(2, _context2.v.data);
+        }
+      }, _callee2);
+    }));
+    return function p(_x3, _x4) {
+      return _ref4.apply(this, arguments);
+    };
+  }();
+var X = g(require("axios"), 1),
+  L = g(require("axios"), 1),
+  h = g(require("axios"), 1),
+  te = g(require("axios"), 1);
+var $ = /*#__PURE__*/function () {
+  var _ref5 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(e) {
+    var t,
+      a,
       _args3 = arguments;
     return _regenerator().w(function (_context3) {
       while (1) switch (_context3.n) {
         case 0:
-          page = _args3.length > 1 && _args3[1] !== undefined ? _args3[1] : 1;
-          typeOrder = _args3.length > 2 && _args3[2] !== undefined ? _args3[2] : 0;
+          t = _args3.length > 1 && _args3[1] !== undefined ? _args3[1] : 1;
+          a = _args3.length > 2 && _args3[2] !== undefined ? _args3[2] : 0;
           _context3.n = 1;
-          return h5fetch("https://app.c.nf.migu.cn/bmw/search/music-list/v1.0?pageNo=".concat(page, "&text=").concat(text, "&typeOrder=").concat(typeOrder));
+          return p("https://app.c.nf.migu.cn/bmw/search/music-list/v1.0?pageNo=".concat(t, "&text=").concat(e, "&typeOrder=").concat(a));
         case 1:
           return _context3.a(2, _context3.v);
       }
     }, _callee3);
   }));
-  return function searchPlaylist(_x5) {
+  return function $(_x5) {
     return _ref5.apply(this, arguments);
   };
 }();
-var getPlaylistSong = /*#__PURE__*/function () {
-  var _ref6 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(playlistId) {
-    var page,
-      size,
+var U = /*#__PURE__*/function () {
+  var _ref6 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(e) {
+    var t,
+      a,
       _args4 = arguments;
     return _regenerator().w(function (_context4) {
       while (1) switch (_context4.n) {
         case 0:
-          page = _args4.length > 1 && _args4[1] !== undefined ? _args4[1] : 1;
-          size = _args4.length > 2 && _args4[2] !== undefined ? _args4[2] : 20;
+          t = _args4.length > 1 && _args4[1] !== undefined ? _args4[1] : 1;
+          a = _args4.length > 2 && _args4[2] !== undefined ? _args4[2] : 20;
           _context4.n = 1;
-          return h5fetch("https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=".concat(page, "&pageSize=").concat(size, "&playlistId=").concat(playlistId));
+          return p("https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=".concat(t, "&pageSize=").concat(a, "&playlistId=").concat(e));
         case 1:
           return _context4.a(2, _context4.v);
       }
     }, _callee4);
   }));
-  return function getPlaylistSong(_x6) {
+  return function U(_x6) {
     return _ref6.apply(this, arguments);
   };
 }();
-var getSingerAlbum = /*#__PURE__*/function () {
-  var _ref7 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5(singerId) {
-    var page,
-      _a,
-      _b,
-      res,
-      _args5 = arguments;
-    return _regenerator().w(function (_context5) {
-      while (1) switch (_context5.n) {
-        case 0:
-          page = _args5.length > 1 && _args5[1] !== undefined ? _args5[1] : 1;
-          _context5.n = 1;
-          return h5fetch("http://app.c.nf.migu.cn/bmw/singer/album/v1.0?singerId=".concat(singerId, "&pageNo=").concat(page));
-        case 1:
-          res = _context5.v;
-          ((_b = (_a = res == null ? void 0 : res.data) == null ? void 0 : _a.header) == null ? void 0 : _b.nextPageUrl) ? res.data.header.hasNext = true : res.data.header.hasNext = false;
-          return _context5.a(2, res);
-      }
-    }, _callee5);
-  }));
-  return function getSingerAlbum(_x7) {
-    return _ref7.apply(this, arguments);
-  };
-}();
-var getRankIndex = /*#__PURE__*/function () {
-  var _ref8 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6() {
-    return _regenerator().w(function (_context6) {
-      while (1) switch (_context6.n) {
-        case 0:
-          _context6.n = 1;
-          return h5fetch("https://app.c.nf.migu.cn/pc/bmw/rank/rank-index/v1.0");
-        case 1:
-          return _context6.a(2, _context6.v);
-      }
-    }, _callee6);
-  }));
-  return function getRankIndex() {
-    return _ref8.apply(this, arguments);
-  };
-}();
-var getRankInfo = /*#__PURE__*/function () {
-  var _ref9 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(rankId) {
-    var page,
-      _args7 = arguments;
-    return _regenerator().w(function (_context7) {
-      while (1) switch (_context7.n) {
-        case 0:
-          page = _args7.length > 1 && _args7[1] !== undefined ? _args7[1] : 1;
-          _context7.n = 1;
-          return h5fetch("http://app.c.nf.migu.cn/bmw/rank/rank-info/v1.0?pageNo=".concat(page, "&rankId=").concat(rankId));
-        case 1:
-          return _context7.a(2, _context7.v);
-      }
-    }, _callee7);
-  }));
-  return function getRankInfo(_x8) {
-    return _ref9.apply(this, arguments);
-  };
-}();
-var getComment = /*#__PURE__*/function () {
-  var _ref0 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8(resourceId) {
-    var resourceType,
-      size,
-      hotCommentStart,
+var M = /*#__PURE__*/function () {
+    var _ref7 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5(e) {
+      var t,
+        r,
+        n,
+        a,
+        _args5 = arguments;
+      return _regenerator().w(function (_context5) {
+        while (1) switch (_context5.n) {
+          case 0:
+            t = _args5.length > 1 && _args5[1] !== undefined ? _args5[1] : 1;
+            _context5.n = 1;
+            return p("http://app.c.nf.migu.cn/bmw/singer/album/v1.0?singerId=".concat(e, "&pageNo=").concat(t));
+          case 1:
+            a = _context5.v;
+            return _context5.a(2, ((n = (r = a == null ? void 0 : a.data) == null ? void 0 : r.header) != null && n.nextPageUrl ? a.data.header.hasNext = !0 : a.data.header.hasNext = !1, a));
+        }
+      }, _callee5);
+    }));
+    return function M(_x7) {
+      return _ref7.apply(this, arguments);
+    };
+  }(),
+  P = /*#__PURE__*/function () {
+    var _ref8 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6() {
+      return _regenerator().w(function (_context6) {
+        while (1) switch (_context6.n) {
+          case 0:
+            _context6.n = 1;
+            return p("https://app.c.nf.migu.cn/pc/bmw/rank/rank-index/v1.0");
+          case 1:
+            return _context6.a(2, _context6.v);
+        }
+      }, _callee6);
+    }));
+    return function P() {
+      return _ref8.apply(this, arguments);
+    };
+  }(),
+  N = /*#__PURE__*/function () {
+    var _ref9 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(e) {
+      var t,
+        _args7 = arguments;
+      return _regenerator().w(function (_context7) {
+        while (1) switch (_context7.n) {
+          case 0:
+            t = _args7.length > 1 && _args7[1] !== undefined ? _args7[1] : 1;
+            _context7.n = 1;
+            return p("http://app.c.nf.migu.cn/bmw/rank/rank-info/v1.0?pageNo=".concat(t, "&rankId=").concat(e));
+          case 1:
+            return _context7.a(2, _context7.v);
+        }
+      }, _callee7);
+    }));
+    return function N(_x8) {
+      return _ref9.apply(this, arguments);
+    };
+  }();
+var C = /*#__PURE__*/function () {
+  var _ref0 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8(e) {
+    var t,
+      a,
+      r,
       _args8 = arguments;
     return _regenerator().w(function (_context8) {
       while (1) switch (_context8.n) {
         case 0:
-          resourceType = _args8.length > 1 && _args8[1] !== undefined ? _args8[1] : 2;
-          size = _args8.length > 2 && _args8[2] !== undefined ? _args8[2] : 20;
-          hotCommentStart = _args8.length > 3 && _args8[3] !== undefined ? _args8[3] : 0;
+          t = _args8.length > 1 && _args8[1] !== undefined ? _args8[1] : 2;
+          a = _args8.length > 2 && _args8[2] !== undefined ? _args8[2] : 20;
+          r = _args8.length > 3 && _args8[3] !== undefined ? _args8[3] : 0;
           _context8.n = 1;
-          return h5fetch("https://u.musicapp.migu.cn/MIGUM3.0/user/comment/stack/v1.0?resourceId=".concat(resourceId, "&resourceType=").concat(resourceType, "&pageSize=").concat(size, "&hotCommentStart=").concat(hotCommentStart, "&platformType=1&commentId=0&queryType=1"));
+          return p("https://u.musicapp.migu.cn/MIGUM3.0/user/comment/stack/v1.0?resourceId=".concat(e, "&resourceType=").concat(t, "&pageSize=").concat(a, "&hotCommentStart=").concat(r, "&platformType=1&commentId=0&queryType=1"));
         case 1:
           return _context8.a(2, _context8.v);
       }
     }, _callee8);
   }));
-  return function getComment(_x9) {
+  return function C(_x9) {
     return _ref0.apply(this, arguments);
   };
 }();
-var getUrlH5V24 = /*#__PURE__*/function () {
-  var _ref1 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9(contentId, copyrightId) {
-    var toneFlag,
-      _a,
-      headers,
-      res,
-      data,
-      _args9 = arguments;
-    return _regenerator().w(function (_context9) {
-      while (1) switch (_context9.n) {
-        case 0:
-          toneFlag = _args9.length > 2 && _args9[2] !== undefined ? _args9[2] : "PQ";
-          headers = {
-            "birth": "h5page",
-            "channel": "014X031",
-            "Referer": "https://y.migu.cn/",
-            "location-data": "30.6698676660,104.1229614820",
-            "location-info": ""
-          };
-          _context9.n = 1;
-          return import_axios3.default.get("https://c.musicapp.migu.cn/strategy/listen-url/h5/v2.4?contentId=".concat(contentId, "&copyrightId=").concat(copyrightId, "&resourceType=2&netType=01&toneFlag=PQ&scene=&lowerQualityContentId=").concat(contentId), {
-            headers: headers,
-            responseType: "arraybuffer"
-          });
-        case 1:
-          res = _context9.v;
-          _context9.n = 2;
-          return decryptData2(res.data);
-        case 2:
-          data = _context9.v;
-          if (!(((_a = data == null ? void 0 : data.data) == null ? void 0 : _a.url) === "")) {
-            _context9.n = 3;
-            break;
-          }
-          return _context9.a(2, {
-            success: false,
-            error: "URL \u4E3A\u7A7A"
-          });
-        case 3:
-          data.data.oriUrl = data.data.url || "";
-          data.data.url = changeQuality(data.data.url || "", toneFlag, "PQ", true);
-          return _context9.a(2, data);
-      }
-    }, _callee9);
-  }));
-  return function getUrlH5V24(_x0, _x1) {
-    return _ref1.apply(this, arguments);
-  };
-}();
-var SECURE2 = ["Jk8qzuePiJ1qE3mDYhLQ3T73DtDoAhLP"];
-function strToUtf8Bytes(e2) {
-  return new TextEncoder().encode(e2);
+var E = /*#__PURE__*/function () {
+    var _ref1 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9(e, t) {
+      var a,
+        c,
+        r,
+        n,
+        s,
+        _args9 = arguments;
+      return _regenerator().w(function (_context9) {
+        while (1) switch (_context9.n) {
+          case 0:
+            a = _args9.length > 2 && _args9[2] !== undefined ? _args9[2] : "PQ";
+            r = {
+              birth: "h5page",
+              channel: "014X031",
+              Referer: "https://y.migu.cn/",
+              "location-data": "30.6698676660,104.1229614820",
+              "location-info": ""
+            };
+            _context9.n = 1;
+            return L.default.get("https://c.musicapp.migu.cn/strategy/listen-url/h5/v2.4?contentId=".concat(e, "&copyrightId=").concat(t, "&resourceType=2&netType=01&toneFlag=PQ&scene=&lowerQualityContentId=").concat(e), {
+              headers: r,
+              responseType: "arraybuffer"
+            });
+          case 1:
+            n = _context9.v;
+            _context9.n = 2;
+            return ee(n.data);
+          case 2:
+            s = _context9.v;
+            return _context9.a(2, ((c = s == null ? void 0 : s.data) == null ? void 0 : c.url) === "" ? {
+              success: !1,
+              error: "URL \u4E3A\u7A7A"
+            } : (s.data.oriUrl = s.data.url || "", s.data.url = T(s.data.url || "", a, "PQ", !0), s));
+        }
+      }, _callee9);
+    }));
+    return function E(_x0, _x1) {
+      return _ref1.apply(this, arguments);
+    };
+  }(),
+  Z = ["Jk8qzuePiJ1qE3mDYhLQ3T73DtDoAhLP"];
+function W(e) {
+  return new TextEncoder().encode(e);
 }
-function utf8Bytes2str(bytes) {
-  var result = [];
-  var _iterator2 = _createForOfIteratorHelper(bytes),
+function Y(e) {
+  var t = [];
+  var _iterator2 = _createForOfIteratorHelper(e),
     _step2;
   try {
     for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
-      var byte = _step2.value;
-      if (byte < 16) {
-        result.push(String.fromCharCode(byte));
-      } else {
-        result.push("%");
-        result.push(byte.toString(16));
-      }
+      var a = _step2.value;
+      a < 16 ? t.push(String.fromCharCode(a)) : (t.push("%"), t.push(a.toString(16)));
     }
   } catch (err) {
     _iterator2.e(err);
   } finally {
     _iterator2.f();
   }
-  return decodeURIComponent(result.join(""));
+  return decodeURIComponent(t.join(""));
 }
-function decode(e2, t) {
-  if (0 == t.length) return null;
-  var n = e2.length;
-  if (n < 4) return null;
-  if (171 != e2[0] || 205 != e2[1]) return null;
-  if (1 != e2[2]) return null;
-  for (var r = e2[3], o = strToUtf8Bytes(t), a = o.length, i = new Uint8Array(n - 4), s = 0, c = 4; c < n; c++, s++) i[s] = e2[c] + r - o[s % a];
-  return i;
+function K(e, t) {
+  if (t.length == 0) return null;
+  var a = e.length;
+  if (a < 4 || e[0] != 171 || e[1] != 205 || e[2] != 1) return null;
+  for (var r = e[3], n = W(t), s = n.length, c = new Uint8Array(a - 4), o = 0, i = 4; i < a; i++, o++) c[o] = e[i] + r - n[o % s];
+  return c;
 }
-var decryptData2 = function decryptData2(ab) {
-  var r = decode(new Uint8Array(ab), SECURE2[0]);
-  var d = utf8Bytes2str(r);
-  return JSON.parse(d);
+var ee = function ee(e) {
+  var t = K(new Uint8Array(e), Z[0]),
+    a = Y(t);
+  return JSON.parse(a);
 };
-var searchLrc = /*#__PURE__*/function () {
-  var _ref10 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0(text) {
-    var page,
+var x = /*#__PURE__*/function () {
+  var _ref10 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0(e) {
+    var t,
       _args0 = arguments;
     return _regenerator().w(function (_context0) {
       while (1) switch (_context0.n) {
         case 0:
-          page = _args0.length > 1 && _args0[1] !== undefined ? _args0[1] : 1;
+          t = _args0.length > 1 && _args0[1] !== undefined ? _args0[1] : 1;
           _context0.n = 1;
-          return h5fetch("http://app.c.nf.migu.cn/bmw/search/lrc/v1.0?pageNo=".concat(page, "&text=").concat(text));
+          return p("http://app.c.nf.migu.cn/bmw/search/lrc/v1.0?pageNo=".concat(t, "&text=").concat(e));
         case 1:
           return _context0.a(2, _context0.v);
       }
     }, _callee0);
   }));
-  return function searchLrc(_x10) {
+  return function x(_x10) {
     return _ref10.apply(this, arguments);
   };
 }();
-var getLyric = /*#__PURE__*/function () {
-  var _ref11 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1(contentId) {
-    var type,
-      types,
-      res,
-      code,
-      data,
-      lrc,
-      lrcUrl,
-      trc,
-      trcUrl,
-      lrcRes,
-      trcRes,
+var R = /*#__PURE__*/function () {
+  var _ref11 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1(e) {
+    var t,
+      a,
+      r,
+      n,
+      s,
+      c,
+      o,
+      i,
+      u,
+      m,
+      _m,
       _args1 = arguments;
     return _regenerator().w(function (_context1) {
       while (1) switch (_context1.n) {
         case 0:
-          type = _args1.length > 1 && _args1[1] !== undefined ? _args1[1] : "lrc";
-          if (!(contentId === "")) {
+          t = _args1.length > 1 && _args1[1] !== undefined ? _args1[1] : "lrc";
+          if (!(e === "")) {
             _context1.n = 1;
             break;
           }
           return _context1.a(2, {
             error: "contentId is empty!",
-            success: false
+            success: !1
           });
         case 1:
-          types = type.split(",");
-          if (!(types.length === 0)) {
+          a = t.split(",");
+          if (!(a.length === 0)) {
             _context1.n = 2;
             break;
           }
           return _context1.a(2, {
             error: "types is empty!",
-            success: false
+            success: !1
           });
         case 2:
           _context1.n = 3;
-          return import_axios4.default.get("https://app.u.nf.migu.cn/MIGUM2.0/v1.0/content/resourceinfo.do?resourceId=".concat(contentId, "&resourceType=2"));
+          return h.default.get("https://app.u.nf.migu.cn/MIGUM2.0/v1.0/content/resourceinfo.do?resourceId=".concat(e, "&resourceType=2"));
         case 3:
-          res = _context1.v;
-          code = res.data.code.toString() || "";
-          data = res.data.resource[0] || {};
-          if (!(code !== "000000")) {
+          r = _context1.v;
+          n = r.data.code.toString() || "";
+          s = r.data.resource[0] || {};
+          if (!(n !== "000000")) {
             _context1.n = 4;
             break;
           }
           return _context1.a(2, {
-            success: false,
-            status: res.status,
-            error: res.data.info || res.data
+            success: !1,
+            status: r.status,
+            error: r.data.info || r.data
           });
         case 4:
-          if (!(data.length === 0)) {
+          if (!(s.length === 0)) {
             _context1.n = 5;
             break;
           }
           return _context1.a(2, {
             error: "data.length = 0 !",
-            success: false,
-            data: data
+            success: !1,
+            data: s
           });
         case 5:
-          if (!types.includes("lrc")) {
-            _context1.n = 7;
-            break;
-          }
-          lrcUrl = data.lrcUrl || "";
-          if (!(lrcUrl !== "")) {
+          if (!(a.includes("lrc") && (o = s.lrcUrl || "", o !== ""))) {
             _context1.n = 7;
             break;
           }
           _context1.n = 6;
-          return import_axios4.default.get(lrcUrl);
+          return h.default.get(o);
         case 6:
-          lrcRes = _context1.v;
-          if (lrcRes.status === 200) {
-            lrc = lrcRes.data || "";
-          }
+          m = _context1.v;
+          m.status === 200 && (c = m.data || "");
         case 7:
-          if (!types.includes("trc")) {
-            _context1.n = 9;
-            break;
-          }
-          trcUrl = data.trcUrl || "";
-          if (!(trcUrl !== "")) {
+          if (!(a.includes("trc") && (u = s.trcUrl || "", u !== ""))) {
             _context1.n = 9;
             break;
           }
           _context1.n = 8;
-          return import_axios4.default.get(trcUrl);
+          return h.default.get(u);
         case 8:
-          trcRes = _context1.v;
-          if (trcRes.status === 200) {
-            trc = trcRes.data || "";
-          }
+          _m = _context1.v;
+          _m.status === 200 && (i = _m.data || "");
         case 9:
           return _context1.a(2, {
-            success: true,
-            lrc: lrc,
-            lrcUrl: lrcUrl,
-            trc: trc,
-            trcUrl: trcUrl
+            success: !0,
+            lrc: c,
+            lrcUrl: o,
+            trc: i,
+            trcUrl: u
           });
       }
     }, _callee1);
   }));
-  return function getLyric(_x11) {
+  return function R(_x11) {
     return _ref11.apply(this, arguments);
   };
 }();
-var matchPlaylist = /*#__PURE__*/function () {
-  var _ref12 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee10(url) {
+var D = /*#__PURE__*/function () {
+  var _ref12 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee10(e) {
     return _regenerator().w(function (_context10) {
       while (1) switch (_context10.n) {
         case 0:
-          url = encodeURIComponent(url);
+          e = encodeURIComponent(e);
           _context10.n = 1;
-          return h5fetch("http://c.musicapp.migu.cn/v1.0/content/get-import-songList?url=".concat(url));
+          return p("http://c.musicapp.migu.cn/v1.0/content/get-import-songList?url=".concat(e));
         case 1:
           return _context10.a(2, _context10.v);
       }
     }, _callee10);
   }));
-  return function matchPlaylist(_x12) {
+  return function D(_x12) {
     return _ref12.apply(this, arguments);
   };
 }();
-var getSquareListByTag = /*#__PURE__*/function () {
-  var _ref13 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee11(tagId, page) {
-    var _a, _b, _c, _d, _e, res;
+var A = /*#__PURE__*/function () {
+  var _ref13 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee11(e, t) {
+    var r, n, s, c, o, a;
     return _regenerator().w(function (_context11) {
       while (1) switch (_context11.n) {
         case 0:
           _context11.n = 1;
-          return h5fetch("http://app.c.nf.migu.cn/MIGUM3.0/v1.0/template/musiclistplaza-listbytag?templateVersion=1&tagId=".concat(tagId, "&pageNumber=").concat(page));
+          return p("http://app.c.nf.migu.cn/MIGUM3.0/v1.0/template/musiclistplaza-listbytag?templateVersion=1&tagId=".concat(e, "&pageNumber=").concat(t));
         case 1:
-          res = _context11.v;
-          res.data.contentItemList = ((_c = (_b = (_a = res == null ? void 0 : res.data) == null ? void 0 : _a.contentItemList) == null ? void 0 : _b.itemList) == null ? void 0 : _c.reduce(function (acc, item) {
-            if (!item.actionUrl || !item.actionUrl.includes("song-list-info")) {
-              return acc;
-            }
-            item.playlistId = item.actionUrl.split("id=")[1].split("&")[0] || "";
-            acc.push(item);
-            return acc;
-          }, [])) || [];
-          res.data.hasNext = res.data.contentItemList.length < 30 ? false : ((_d = res == null ? void 0 : res.data) == null ? void 0 : _d.nextPageUrl) !== void 0 && ((_e = res == null ? void 0 : res.data) == null ? void 0 : _e.nextPageUrl) !== "";
-          return _context11.a(2, res);
+          a = _context11.v;
+          return _context11.a(2, (a.data.contentItemList = ((s = (n = (r = a == null ? void 0 : a.data) == null ? void 0 : r.contentItemList) == null ? void 0 : n.itemList) == null ? void 0 : s.reduce(function (i, u) {
+            return !u.actionUrl || !u.actionUrl.includes("song-list-info") || (u.playlistId = u.actionUrl.split("id=")[1].split("&")[0] || "", i.push(u)), i;
+          }, [])) || [], a.data.hasNext = a.data.contentItemList.length < 30 ? !1 : ((c = a == null ? void 0 : a.data) == null ? void 0 : c.nextPageUrl) !== void 0 && ((o = a == null ? void 0 : a.data) == null ? void 0 : o.nextPageUrl) !== "", a));
       }
     }, _callee11);
   }));
-  return function getSquareListByTag(_x13, _x14) {
+  return function A(_x13, _x14) {
     return _ref13.apply(this, arguments);
   };
 }();
-var getSquareTag = /*#__PURE__*/function () {
-  var _ref14 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee12() {
-    var needMoreTag,
-      baseTag,
-      moreTag,
-      _args12 = arguments;
-    return _regenerator().w(function (_context12) {
-      while (1) switch (_context12.n) {
-        case 0:
-          needMoreTag = _args12.length > 0 && _args12[0] !== undefined ? _args12[0] : true;
-          _context12.n = 1;
-          return h5fetch("https://app.c.nf.migu.cn/pc/bmw/playlist-square/tab/v1.0");
-        case 1:
-          baseTag = _context12.v;
-          if (needMoreTag) {
-            _context12.n = 2;
-            break;
-          }
-          return _context12.a(2, baseTag);
-        case 2:
-          _context12.n = 3;
-          return h5fetch("https://app.c.nf.migu.cn/pc/v1.0/template/musiclistplaza-taglist/release");
-        case 3:
-          moreTag = _context12.v;
-          baseTag.data.moreTag = moreTag.data.map(function (item) {
-            var _a;
-            var title = (_a = item == null ? void 0 : item.header) == null ? void 0 : _a.title;
-            var tagList = item == null ? void 0 : item.content.map(function (it) {
+var w = /*#__PURE__*/function () {
+    var _ref14 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee12() {
+      var e,
+        t,
+        a,
+        _args12 = arguments;
+      return _regenerator().w(function (_context12) {
+        while (1) switch (_context12.n) {
+          case 0:
+            e = _args12.length > 0 && _args12[0] !== undefined ? _args12[0] : !0;
+            _context12.n = 1;
+            return p("https://app.c.nf.migu.cn/pc/bmw/playlist-square/tab/v1.0");
+          case 1:
+            t = _context12.v;
+            if (e) {
+              _context12.n = 2;
+              break;
+            }
+            return _context12.a(2, t);
+          case 2:
+            _context12.n = 3;
+            return p("https://app.c.nf.migu.cn/pc/v1.0/template/musiclistplaza-taglist/release");
+          case 3:
+            a = _context12.v;
+            return _context12.a(2, (t.data.moreTag = a.data.map(function (r) {
+              var c;
+              var n = (c = r == null ? void 0 : r.header) == null ? void 0 : c.title,
+                s = r == null ? void 0 : r.content.map(function (o) {
+                  return {
+                    tagName: o.texts[0],
+                    tagId: o.texts[1]
+                  };
+                });
               return {
-                tagName: it.texts[0],
-                tagId: it.texts[1]
+                title: n,
+                tagList: s
               };
-            });
-            return {
-              title: title,
-              tagList: tagList
-            };
-          });
-          return _context12.a(2, baseTag);
-      }
-    }, _callee12);
-  }));
-  return function getSquareTag() {
-    return _ref14.apply(this, arguments);
-  };
-}();
-var getSongInfo = /*#__PURE__*/function () {
-  var _ref15 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee13(contentIds) {
-    return _regenerator().w(function (_context13) {
-      while (1) switch (_context13.n) {
-        case 0:
-          contentIds = contentIds.replace(/,/g, "|");
-          _context13.n = 1;
-          return h5fetch("https://app.c.nf.migu.cn/resource/song/by-contentids/v2.0?contentId=".concat(contentIds));
-        case 1:
-          return _context13.a(2, _context13.v);
-      }
-    }, _callee13);
-  }));
-  return function getSongInfo(_x15) {
-    return _ref15.apply(this, arguments);
-  };
-}();
-var getDAlbumSong = /*#__PURE__*/function () {
-  var _ref16 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee14(dAlbumId) {
+            }), t));
+        }
+      }, _callee12);
+    }));
+    return function w() {
+      return _ref14.apply(this, arguments);
+    };
+  }(),
+  O = /*#__PURE__*/function () {
+    var _ref15 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee13(e) {
+      return _regenerator().w(function (_context13) {
+        while (1) switch (_context13.n) {
+          case 0:
+            e = e.replace(/,/g, "|");
+            _context13.n = 1;
+            return p("https://app.c.nf.migu.cn/resource/song/by-contentids/v2.0?contentId=".concat(e));
+          case 1:
+            return _context13.a(2, _context13.v);
+        }
+      }, _callee13);
+    }));
+    return function O(_x15) {
+      return _ref15.apply(this, arguments);
+    };
+  }();
+var F = /*#__PURE__*/function () {
+  var _ref16 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee14(e) {
     return _regenerator().w(function (_context14) {
       while (1) switch (_context14.n) {
         case 0:
           _context14.n = 1;
-          return h5fetch("https://app.c.nf.migu.cn/MIGUM3.0/resource/dalbum/song/v2.0?dAlbumId=".concat(dAlbumId));
+          return p("https://app.c.nf.migu.cn/MIGUM3.0/resource/dalbum/song/v2.0?dAlbumId=".concat(e));
         case 1:
           return _context14.a(2, _context14.v);
       }
     }, _callee14);
   }));
-  return function getDAlbumSong(_x16) {
+  return function F(_x16) {
     return _ref16.apply(this, arguments);
   };
 }();
-
-// plugins/index.ts
-function searchMusic(_x17, _x18) {
-  return _searchMusic.apply(this, arguments);
+function ae(_x17, _x18) {
+  return _ae.apply(this, arguments);
 }
-function _searchMusic() {
-  _searchMusic = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee18(query, page) {
-    var res, data, hasNext, items, list;
+function _ae() {
+  _ae = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee18(e, t) {
+    var r, n;
     return _regenerator().w(function (_context18) {
       while (1) switch (_context18.n) {
         case 0:
           _context18.n = 1;
-          return import_axios6.default.get("http://app.c.nf.migu.cn/bmw/search/song/v1.0?pageNo=".concat(page, "&text=").concat(query));
+          return y.default.get("http://app.c.nf.migu.cn/bmw/search/song/v1.0?pageNo=".concat(t, "&text=").concat(e));
         case 1:
-          res = _context18.v.data;
-          data = res.data;
-          hasNext = data.hasNext;
-          items = data.items;
-          list = items.map(function (it) {
-            var item = it.song;
-            var artistNameList = item.singerList.map(function (t) {
-              return t.name;
-            });
-            item.artistNames = artistNameList.join("/");
-            return formatMusicItem(item);
-          });
+          r = _context18.v.data.data;
+          n = r.hasNext;
           return _context18.a(2, {
-            data: list,
-            isEnd: !hasNext
+            data: r.items.map(function (o) {
+              var i = o.song,
+                u = i.singerList.map(function (m) {
+                  return m.name;
+                });
+              return i.artistNames = u.join("/"), l(i);
+            }),
+            isEnd: !n
           });
       }
     }, _callee18);
   }));
-  return _searchMusic.apply(this, arguments);
+  return _ae.apply(this, arguments);
 }
-function formatMusicItem(it) {
+function l(e) {
   return {
-    id: it.contentId,
-    title: it.songName,
-    artist: it.artistNames,
-    album: it.album,
-    duration: it.duration,
-    artwork: "https://d.musicapp.migu.cn" + it.img3,
-    albumId: it.albumId,
-    lrc: it.lrcUrl,
-    // new
-    singerList: it.singerList,
-    resourceType: String(it.resourceType),
-    mvId: it.mvId,
-    ringToneId: it.ringToneId,
-    ringCopyrightId: it.ringCopyrightId,
-    copyrightId: it.copyrightId,
-    playNumDesc: it.playNumDesc
+    id: e.contentId,
+    title: e.songName,
+    artist: e.artistNames,
+    album: e.album,
+    duration: e.duration,
+    artwork: "https://d.musicapp.migu.cn" + e.img3,
+    albumId: e.albumId,
+    lrc: e.lrcUrl,
+    singerList: e.singerList,
+    resourceType: String(e.resourceType),
+    mvId: e.mvId,
+    ringToneId: e.ringToneId,
+    ringCopyrightId: e.ringCopyrightId,
+    copyrightId: e.copyrightId,
+    playNumDesc: e.playNumDesc
   };
 }
-function searchPlaylist2(_x19, _x20) {
-  return _searchPlaylist.apply(this, arguments);
+function ne(_x19, _x20) {
+  return _ne.apply(this, arguments);
 }
-function _searchPlaylist() {
-  _searchPlaylist = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee19(query, page) {
-    var res, list;
+function _ne() {
+  _ne = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee19(e, t) {
+    var a;
     return _regenerator().w(function (_context19) {
       while (1) switch (_context19.n) {
         case 0:
           _context19.n = 1;
-          return searchPlaylist(query, page);
+          return $(e, t);
         case 1:
-          res = _context19.v;
-          list = res.data.items.map(function (it) {
-            var item = it.musicList;
-            return {
-              id: item.musicListId,
-              artist: item.ownerName,
-              title: item.title,
-              artwork: item.originalImgUrl
-            };
-          });
+          a = _context19.v;
           return _context19.a(2, {
-            data: list,
-            isEnd: !res.data.hasNext
+            data: a.data.items.map(function (n) {
+              var s = n.musicList;
+              return {
+                id: s.musicListId,
+                artist: s.ownerName,
+                title: s.title,
+                artwork: s.originalImgUrl
+              };
+            }),
+            isEnd: !a.data.hasNext
           });
       }
     }, _callee19);
   }));
-  return _searchPlaylist.apply(this, arguments);
+  return _ne.apply(this, arguments);
 }
-function searchLrc2(_x21, _x22) {
-  return _searchLrc.apply(this, arguments);
+function re(_x21, _x22) {
+  return _re.apply(this, arguments);
 }
-function _searchLrc() {
-  _searchLrc = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee20(query, page) {
-    var res, list;
+function _re() {
+  _re = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee20(e, t) {
+    var a;
     return _regenerator().w(function (_context20) {
       while (1) switch (_context20.n) {
         case 0:
           _context20.n = 1;
-          return searchLrc(query, page);
+          return x(e, t);
         case 1:
-          res = _context20.v;
-          list = res.data.items.map(function (it) {
-            var item = it.song;
-            var artistNameList = item.singerList.map(function (t) {
-              return t.name;
-            });
-            item.artistNames = artistNameList.join("/");
-            return formatMusicItem(item);
-          });
+          a = _context20.v;
           return _context20.a(2, {
-            data: list,
-            isEnd: !res.data.hasNext
+            data: a.data.items.map(function (n) {
+              var s = n.song,
+                c = s.singerList.map(function (o) {
+                  return o.name;
+                });
+              return s.artistNames = c.join("/"), l(s);
+            }),
+            isEnd: !a.data.hasNext
           });
       }
     }, _callee20);
   }));
-  return _searchLrc.apply(this, arguments);
+  return _re.apply(this, arguments);
 }
-function searchAlbum(_x23, _x24) {
-  return _searchAlbum.apply(this, arguments);
+function se(_x23, _x24) {
+  return _se.apply(this, arguments);
 }
-function _searchAlbum() {
-  _searchAlbum = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee21(query, page) {
-    var res, data, hasNext, items, list;
+function _se() {
+  _se = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee21(e, t) {
+    var r, n;
     return _regenerator().w(function (_context21) {
       while (1) switch (_context21.n) {
         case 0:
           _context21.n = 1;
-          return import_axios6.default.get("http://app.c.nf.migu.cn/bmw/search/album/v1.0?pageNo=".concat(page, "&text=").concat(query));
+          return y.default.get("http://app.c.nf.migu.cn/bmw/search/album/v1.0?pageNo=".concat(t, "&text=").concat(e));
         case 1:
-          res = _context21.v.data;
-          data = res.data;
-          hasNext = data.hasNext;
-          items = data.items;
-          list = items.map(function (i) {
-            var type = Object.keys(i)[0];
-            if (type === "album") {
-              var item = i.album;
-              return formatAlbumItem(item);
-            } else if (type === "dalbum") {
-              var _item = i.dalbum;
-              return {
-                id: _item.contentId,
-                title: _item.title,
-                artist: _item.singer,
-                artistId: _item.singerId,
-                artwork: _item.imgItems[0].img,
-                date: _item.publishDate,
-                // new
-                resourceType: String(_item.resourceType),
-                // need 5
-                totalCount: _item.totalCount
-              };
-            }
-          });
+          r = _context21.v.data.data;
+          n = r.hasNext;
           return _context21.a(2, {
-            data: list,
-            isEnd: !hasNext
+            data: r.items.map(function (o) {
+              var i = Object.keys(o)[0];
+              if (i === "album") {
+                var u = o.album;
+                return ce(u);
+              } else if (i === "dalbum") {
+                var _u = o.dalbum;
+                return {
+                  id: _u.contentId,
+                  title: _u.title,
+                  artist: _u.singer,
+                  artistId: _u.singerId,
+                  artwork: _u.imgItems[0].img,
+                  date: _u.publishDate,
+                  resourceType: String(_u.resourceType),
+                  totalCount: _u.totalCount
+                };
+              }
+            }),
+            isEnd: !n
           });
       }
     }, _callee21);
   }));
-  return _searchAlbum.apply(this, arguments);
+  return _se.apply(this, arguments);
 }
-function formatAlbumItem(it) {
+function ce(e) {
   return {
-    id: it.albumId,
-    title: it.title,
-    artist: it.singer,
-    artistId: it.singerId,
-    artwork: it.imgItems[0].img,
-    date: it.publishDate,
-    // new
-    resourceType: String(it.resourceType),
-    // 2003
-    totalCount: it.totalCount
+    id: e.albumId,
+    title: e.title,
+    artist: e.singer,
+    artistId: e.singerId,
+    artwork: e.imgItems[0].img,
+    date: e.publishDate,
+    resourceType: String(e.resourceType),
+    totalCount: e.totalCount
   };
 }
-function searchSinger(_x25, _x26) {
-  return _searchSinger.apply(this, arguments);
+function oe(_x25, _x26) {
+  return _oe.apply(this, arguments);
 }
-function _searchSinger() {
-  _searchSinger = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee22(query, page) {
-    var res, data, hasNext, items, list;
+function _oe() {
+  _oe = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee22(e, t) {
+    var r, n;
     return _regenerator().w(function (_context22) {
       while (1) switch (_context22.n) {
         case 0:
           _context22.n = 1;
-          return import_axios6.default.get("http://app.c.nf.migu.cn/bmw/search/singer/v2.0?pageNo=".concat(page, "&text=").concat(query));
+          return y.default.get("http://app.c.nf.migu.cn/bmw/search/singer/v2.0?pageNo=".concat(t, "&text=").concat(e));
         case 1:
-          res = _context22.v.data;
-          data = res.data;
-          hasNext = data.hasNext;
-          items = data.items;
-          list = items.map(function (it) {
-            var item = it.singer;
-            return formatSingerItem(item);
-          });
+          r = _context22.v.data.data;
+          n = r.hasNext;
           return _context22.a(2, {
-            data: list,
-            isEnd: !hasNext
+            data: r.items.map(function (o) {
+              var i = o.singer;
+              return ie(i);
+            }),
+            isEnd: !n
           });
       }
     }, _callee22);
   }));
-  return _searchSinger.apply(this, arguments);
+  return _oe.apply(this, arguments);
 }
-function formatSingerItem(it) {
+function ie(e) {
   return {
-    id: it.singerId,
-    name: it.singer,
-    fans: it.followNums,
-    description: it.summary,
-    //it.detail
-    avatar: it.imgs[0].img,
-    worksNum: it.songNum,
-    //new
-    mvNum: it.mvNum,
-    albumNum: it.albumNum,
-    vrbtNum: it.vrbtNum,
-    latestContentId: it.latestContentId,
-    columnId: it.columnId,
-    videoUserId: it.videoUserId,
-    resourceType: it.resourceType
+    id: e.singerId,
+    name: e.singer,
+    fans: e.followNums,
+    description: e.summary,
+    avatar: e.imgs[0].img,
+    worksNum: e.songNum,
+    mvNum: e.mvNum,
+    albumNum: e.albumNum,
+    vrbtNum: e.vrbtNum,
+    latestContentId: e.latestContentId,
+    columnId: e.columnId,
+    videoUserId: e.videoUserId,
+    resourceType: e.resourceType
   };
 }
-function getMediaSource(_x27, _x28) {
-  return _getMediaSource.apply(this, arguments);
+function ue(_x27, _x28) {
+  return _ue.apply(this, arguments);
 }
-function _getMediaSource() {
-  _getMediaSource = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee23(musicItem, quality) {
-    var mgQuality, res, data, _t;
+function _ue() {
+  _ue = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee23(e, t) {
+    var a, r, n, _t8;
     return _regenerator().w(function (_context23) {
       while (1) switch (_context23.n) {
         case 0:
-          mgQuality = "";
-          _t = quality;
-          _context23.n = _t === "standard" ? 1 : _t === "low" ? 1 : _t === "high" ? 2 : _t === "super" ? 3 : 4;
+          a = "";
+          _t8 = t;
+          _context23.n = _t8 === "standard" ? 1 : _t8 === "low" ? 1 : _t8 === "high" ? 2 : _t8 === "super" ? 3 : 4;
           break;
         case 1:
-          mgQuality = "PQ";
+          a = "PQ";
           return _context23.a(3, 5);
         case 2:
-          mgQuality = "HQ";
+          a = "HQ";
           return _context23.a(3, 5);
         case 3:
-          mgQuality = "SQ";
+          a = "SQ";
           return _context23.a(3, 5);
         case 4:
-          mgQuality = "PQ";
+          a = "PQ";
           return _context23.a(3, 5);
         case 5:
           _context23.n = 6;
-          return getUrlH5V24(musicItem.id, musicItem.copyrightId || "", mgQuality);
+          return E(e.id, e.copyrightId || "", a);
         case 6:
-          res = _context23.v;
-          data = (res == null ? void 0 : res.data) || {};
+          r = _context23.v;
+          n = (r == null ? void 0 : r.data) || {};
           return _context23.a(2, {
-            url: (data == null ? void 0 : data.url) || ""
+            url: (n == null ? void 0 : n.url) || ""
           });
       }
     }, _callee23);
   }));
-  return _getMediaSource.apply(this, arguments);
+  return _ue.apply(this, arguments);
 }
-function getAlbumSong(_x29, _x30) {
-  return _getAlbumSong.apply(this, arguments);
+function pe(_x29, _x30) {
+  return _pe.apply(this, arguments);
 }
-function _getAlbumSong() {
-  _getAlbumSong = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee24(albumItem, page) {
-    var _a, res, songList, list;
+function _pe() {
+  _pe = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee24(e, t) {
+    var s, a;
     return _regenerator().w(function (_context24) {
       while (1) switch (_context24.n) {
         case 0:
           _context24.n = 1;
-          return import_axios6.default.get("http://app.c.nf.migu.cn/MIGUM3.0/resource/album/song/v2.0?albumId=".concat(albumItem.id, "&pageNo=").concat(page || 1));
+          return y.default.get("http://app.c.nf.migu.cn/MIGUM3.0/resource/album/song/v2.0?albumId=".concat(e.id, "&pageNo=").concat(t || 1));
         case 1:
-          res = _context24.v.data;
-          songList = ((_a = res == null ? void 0 : res.data) == null ? void 0 : _a.songList) || [];
-          list = songList.map(function (it) {
-            var item = it;
-            item.artistNames = item.singerList.map(function (t) {
-              return t.name;
-            }).join("/");
-            return formatAlbumInfoItem(item);
-          });
+          a = _context24.v.data;
           return _context24.a(2, {
-            isEnd: true,
-            // 专辑歌曲通常一次性返回
-            musicList: list
+            isEnd: !0,
+            musicList: (((s = a == null ? void 0 : a.data) == null ? void 0 : s.songList) || []).map(function (c) {
+              var o = c;
+              return o.artistNames = o.singerList.map(function (i) {
+                return i.name;
+              }).join("/"), me(o);
+            })
           });
       }
     }, _callee24);
   }));
-  return _getAlbumSong.apply(this, arguments);
+  return _pe.apply(this, arguments);
 }
-function formatAlbumInfoItem(it) {
+function me(e) {
   return {
-    id: it.contentId,
-    title: it.songName,
-    artist: it.artistNames,
-    album: it.album,
-    duration: it.duration,
-    artwork: it.img3,
-    albumId: it.albumId,
-    lrc: it.lrcUrl,
-    // new
-    singerList: it.singerList,
-    resourceType: String(it.resourceType),
-    copyrightId: it.copyrightId
+    id: e.contentId,
+    title: e.songName,
+    artist: e.artistNames,
+    album: e.album,
+    duration: e.duration,
+    artwork: e.img3,
+    albumId: e.albumId,
+    lrc: e.lrcUrl,
+    singerList: e.singerList,
+    resourceType: String(e.resourceType),
+    copyrightId: e.copyrightId
   };
 }
-function getSingerSong(_x31, _x32) {
-  return _getSingerSong.apply(this, arguments);
+function de(_x31, _x32) {
+  return _de.apply(this, arguments);
 }
-function _getSingerSong() {
-  _getSingerSong = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee25(artistItem, page) {
-    var _a, _b, _c, _d, res, songList, _iterator3, _step3, part, list, _t2;
+function _de() {
+  _de = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee25(e, t) {
+    var s, c, o, i, a, r, _iterator3, _step3, u, n, _t9;
     return _regenerator().w(function (_context25) {
       while (1) switch (_context25.p = _context25.n) {
         case 0:
           _context25.n = 1;
-          return import_axios6.default.get("http://app.c.nf.migu.cn/bmw/singer/song/v1.0?pageNo=".concat(page || 1, "&singerId=").concat(artistItem.id, "&type=1"));
+          return y.default.get("http://app.c.nf.migu.cn/bmw/singer/song/v1.0?pageNo=".concat(t || 1, "&singerId=").concat(e.id, "&type=1"));
         case 1:
-          res = _context25.v.data;
-          songList = ((_c = (_b = (_a = res == null ? void 0 : res.data) == null ? void 0 : _a.contents) == null ? void 0 : _b[0]) == null ? void 0 : _c.contents) || [];
-          _iterator3 = _createForOfIteratorHelper((_d = res == null ? void 0 : res.data) == null ? void 0 : _d.contents);
+          a = _context25.v.data;
+          r = ((o = (c = (s = a == null ? void 0 : a.data) == null ? void 0 : s.contents) == null ? void 0 : c[0]) == null ? void 0 : o.contents) || [];
+          _iterator3 = _createForOfIteratorHelper((i = a == null ? void 0 : a.data) == null ? void 0 : i.contents);
           _context25.p = 2;
           _iterator3.s();
         case 3:
@@ -982,12 +880,12 @@ function _getSingerSong() {
             _context25.n = 5;
             break;
           }
-          part = _step3.value;
-          if (!((part == null ? void 0 : part.view) === "ZJ-Singer-Song-Scroll")) {
+          u = _step3.value;
+          if (!((u == null ? void 0 : u.view) === "ZJ-Singer-Song-Scroll")) {
             _context25.n = 4;
             break;
           }
-          songList = part.contents;
+          r = u.contents;
           return _context25.a(3, 5);
         case 4:
           _context25.n = 3;
@@ -997,101 +895,92 @@ function _getSingerSong() {
           break;
         case 6:
           _context25.p = 6;
-          _t2 = _context25.v;
-          _iterator3.e(_t2);
+          _t9 = _context25.v;
+          _iterator3.e(_t9);
         case 7:
           _context25.p = 7;
           _iterator3.f();
           return _context25.f(7);
         case 8:
-          if (songList) {
+          if (r) {
             _context25.n = 9;
             break;
           }
           return _context25.a(2, {
-            isEnd: true,
+            isEnd: !0,
             musicList: []
           });
         case 9:
-          list = songList.map(function (it) {
-            var songItem = it.songItem;
-            songItem.artistNames = songItem.singerList.map(function (t) {
-              return t.name;
-            }).join("/");
-            return formatMusicItem(songItem);
+          n = r.map(function (u) {
+            var m = u.songItem;
+            return m.artistNames = m.singerList.map(function (G) {
+              return G.name;
+            }).join("/"), l(m);
           });
           return _context25.a(2, {
-            isEnd: list.length < 20,
-            // 假设每页20条
-            data: list
+            isEnd: n.length < 20,
+            data: n
           });
       }
     }, _callee25, null, [[2, 6, 7, 8]]);
   }));
-  return _getSingerSong.apply(this, arguments);
+  return _de.apply(this, arguments);
 }
-function getSingerAlbum2(_x33, _x34) {
-  return _getSingerAlbum.apply(this, arguments);
+function le(_x33, _x34) {
+  return _le.apply(this, arguments);
 }
-function _getSingerAlbum() {
-  _getSingerAlbum = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee26(artistItem, page) {
-    var _a, _b, res, contents;
+function _le() {
+  _le = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee26(e, t) {
+    var n, s, a, r;
     return _regenerator().w(function (_context26) {
       while (1) switch (_context26.n) {
         case 0:
           _context26.n = 1;
-          return getSingerAlbum(artistItem.id, page || 1);
+          return M(e.id, t || 1);
         case 1:
-          res = _context26.v;
-          contents = ((_a = res == null ? void 0 : res.data) == null ? void 0 : _a.contents) || [];
-          if (!(contents.length === 0)) {
-            _context26.n = 2;
-            break;
-          }
-          return _context26.a(2, {
-            isEnd: true,
+          a = _context26.v;
+          r = ((n = a == null ? void 0 : a.data) == null ? void 0 : n.contents) || [];
+          return _context26.a(2, r.length === 0 ? {
+            isEnd: !0,
             data: []
-          });
-        case 2:
-          return _context26.a(2, {
-            isEnd: !((_b = res == null ? void 0 : res.data.header) == null ? void 0 : _b.hasNext),
-            data: contents.map(function (it) {
+          } : {
+            isEnd: !((s = a == null ? void 0 : a.data.header) != null && s.hasNext),
+            data: r.map(function (c) {
               return {
-                id: it.resId,
-                title: it.txt,
-                artist: it.txt2,
-                artwork: it.img,
-                // new
-                resourceType: String(it.resType === "1" ? "5" : "2003")
+                id: c.resId,
+                title: c.txt,
+                artist: c.txt2,
+                artwork: c.img,
+                resourceType: c.resType === "1" ? "5" : "2003"
               };
             })
           });
       }
     }, _callee26);
   }));
-  return _getSingerAlbum.apply(this, arguments);
+  return _le.apply(this, arguments);
 }
-function getMusicSheetInfo(_x35, _x36) {
-  return _getMusicSheetInfo.apply(this, arguments);
+function ge(_x35, _x36) {
+  return _ge.apply(this, arguments);
 }
-function _getMusicSheetInfo() {
-  _getMusicSheetInfo = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee27(musicSheetItem, page) {
-    var res;
+function _ge() {
+  _ge = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee27(e, t) {
+    var a;
     return _regenerator().w(function (_context27) {
       while (1) switch (_context27.n) {
         case 0:
           _context27.n = 1;
-          return getPlaylistSong(musicSheetItem.id, page || 1);
+          return U(e.id, t || 1);
         case 1:
-          res = _context27.v;
-          if (!res) {
+          a = _context27.v;
+          if (!a) {
             _context27.n = 2;
             break;
           }
           return _context27.a(2, {
-            isEnd: (res == null ? void 0 : res.data.totalCount) - 50 * page <= 0,
-            musicList: (res == null ? void 0 : res.data.songList.map(function (it) {
-              return formatMusicItem(it);
+            isEnd: (a == null ? void 0 : a.data.totalCount) - 50 * t <= 0,
+            musicList: (a == null ? void 0 : a.data.songList.map(function (r) {
+              return l(r);
             })) || []
           });
         case 2:
@@ -1099,334 +988,302 @@ function _getMusicSheetInfo() {
       }
     }, _callee27);
   }));
-  return _getMusicSheetInfo.apply(this, arguments);
+  return _ge.apply(this, arguments);
 }
-function getLyric2(_x37) {
-  return _getLyric.apply(this, arguments);
+function ye(_x37) {
+  return _ye.apply(this, arguments);
 }
-function _getLyric() {
-  _getLyric = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee28(musicItem) {
-    var res;
+function _ye() {
+  _ye = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee28(e) {
+    var t;
     return _regenerator().w(function (_context28) {
       while (1) switch (_context28.n) {
         case 0:
           _context28.n = 1;
-          return getLyric(musicItem.id, "lrc,trc");
+          return R(e.id, "lrc,trc");
         case 1:
-          res = _context28.v;
-          if (!res.success) {
+          t = _context28.v;
+          if (!t.success) {
             _context28.n = 2;
             break;
           }
           return _context28.a(2, {
-            rawLrc: (res == null ? void 0 : res.lrc) || "",
-            translation: (res == null ? void 0 : res.trc) || void 0
+            rawLrc: (t == null ? void 0 : t.lrc) || "",
+            translation: (t == null ? void 0 : t.trc) || void 0
           });
         case 2:
           return _context28.a(2);
       }
     }, _callee28);
   }));
-  return _getLyric.apply(this, arguments);
+  return _ye.apply(this, arguments);
 }
-function getTopLists() {
-  return _getTopLists.apply(this, arguments);
+function he() {
+  return _he.apply(this, arguments);
 }
-function _getTopLists() {
-  _getTopLists = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee29() {
-    var res;
+function _he() {
+  _he = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee29() {
     return _regenerator().w(function (_context29) {
       while (1) switch (_context29.n) {
         case 0:
           _context29.n = 1;
-          return getRankIndex();
+          return P();
         case 1:
-          res = _context29.v;
-          return _context29.a(2, res.data.contents.map(function (it) {
-            var title = it.style;
-            var data = it.contents.map(function (t) {
-              return {
-                title: t.rankName,
-                id: t.rankId,
-                coverImg: t.imageUrl
-              };
-            });
+          return _context29.a(2, _context29.v.data.contents.map(function (t) {
+            var a = t.style,
+              r = t.contents.map(function (n) {
+                return {
+                  title: n.rankName,
+                  id: n.rankId,
+                  coverImg: n.imageUrl
+                };
+              });
             return {
-              title: title,
-              data: data
+              title: a,
+              data: r
             };
           }));
       }
     }, _callee29);
   }));
-  return _getTopLists.apply(this, arguments);
+  return _he.apply(this, arguments);
 }
-function getTopListDetail(_x38) {
-  return _getTopListDetail.apply(this, arguments);
+function fe(_x38) {
+  return _fe.apply(this, arguments);
 }
-function _getTopListDetail() {
-  _getTopListDetail = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee30(topListItem) {
-    var res;
+function _fe() {
+  _fe = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee30(e) {
+    var t;
     return _regenerator().w(function (_context30) {
       while (1) switch (_context30.n) {
         case 0:
           _context30.n = 1;
-          return getRankInfo(topListItem.id, topListItem.page);
+          return N(e.id, e.page);
         case 1:
-          res = _context30.v;
-          if (res) {
-            _context30.n = 2;
-            break;
-          }
-          return _context30.a(2, {
-            isEnd: true,
-            musicList: []
-          });
-        case 2:
-          return _context30.a(2, {
-            isEnd: !res.data.hasNextPage,
-            musicList: res.data.contents.map(function (it) {
-              var song = JSON.parse(it.songData);
-              song.artistNames = song.singerList.map(function (t) {
-                return t.name;
-              }).join("/");
-              song.img3 = song.img3.replace("https://d.musicapp.migu.cn", "");
-              return formatMusicItem(song);
+          t = _context30.v;
+          return _context30.a(2, t ? {
+            isEnd: !t.data.hasNextPage,
+            musicList: t.data.contents.map(function (a) {
+              var r = JSON.parse(a.songData);
+              return r.artistNames = r.singerList.map(function (n) {
+                return n.name;
+              }).join("/"), r.img3 = r.img3.replace("https://d.musicapp.migu.cn", ""), l(r);
             }) || []
+          } : {
+            isEnd: !0,
+            musicList: []
           });
       }
     }, _callee30);
   }));
-  return _getTopListDetail.apply(this, arguments);
+  return _fe.apply(this, arguments);
 }
-function getRecommendSheetTags() {
-  return _getRecommendSheetTags.apply(this, arguments);
+function ve() {
+  return _ve.apply(this, arguments);
 }
-function _getRecommendSheetTags() {
-  _getRecommendSheetTags = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee31() {
-    var res, pinned, moreTag;
+function _ve() {
+  _ve = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee31() {
+    var e, t, a;
     return _regenerator().w(function (_context31) {
       while (1) switch (_context31.n) {
         case 0:
           _context31.n = 1;
-          return getSquareTag(true);
+          return w(!0);
         case 1:
-          res = _context31.v;
-          pinned = res.data.contentItemList.map(function (it) {
+          e = _context31.v;
+          t = e.data.contentItemList.map(function (r) {
             return {
-              title: it.tagName,
-              id: it.tagId
+              title: r.tagName,
+              id: r.tagId
             };
           });
-          moreTag = res.data.moreTag.map(function (it) {
-            var title = it.title;
-            var data = it.tagList.map(function (t) {
-              return {
-                title: t.tagName,
-                id: t.tagId
-              };
-            });
+          a = e.data.moreTag.map(function (r) {
+            var n = r.title,
+              s = r.tagList.map(function (c) {
+                return {
+                  title: c.tagName,
+                  id: c.tagId
+                };
+              });
             return {
-              title: title,
-              data: data
+              title: n,
+              data: s
             };
           });
           return _context31.a(2, {
-            pinned: pinned,
-            data: moreTag
+            pinned: t,
+            data: a
           });
       }
     }, _callee31);
   }));
-  return _getRecommendSheetTags.apply(this, arguments);
+  return _ve.apply(this, arguments);
 }
-function getRecommendSheetsByTag(_x39, _x40) {
-  return _getRecommendSheetsByTag.apply(this, arguments);
+function we(_x39, _x40) {
+  return _we.apply(this, arguments);
 }
-function _getRecommendSheetsByTag() {
-  _getRecommendSheetsByTag = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee32(tagItem, page) {
-    var defaultTagId, tags, res;
+function _we() {
+  _we = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee32(e, t) {
+    var a, n, r;
     return _regenerator().w(function (_context32) {
       while (1) switch (_context32.n) {
         case 0:
-          if (tagItem.id) {
+          if (e.id) {
             _context32.n = 2;
             break;
           }
           _context32.n = 1;
-          return getSquareTag(false);
+          return w(!1);
         case 1:
-          tags = _context32.v;
-          defaultTagId = tags == null ? void 0 : tags.data.contentItemList[0].tagId;
+          n = _context32.v;
+          a = n == null ? void 0 : n.data.contentItemList[0].tagId;
         case 2:
           _context32.n = 3;
-          return getSquareListByTag(tagItem.id || defaultTagId, page || 1);
+          return A(e.id || a, t || 1);
         case 3:
-          res = _context32.v;
-          if (res) {
-            _context32.n = 4;
-            break;
-          }
-          return _context32.a(2, {
-            isEnd: true,
-            musicList: []
-          });
-        case 4:
-          return _context32.a(2, {
-            isEnd: !res.data.hasNext,
-            data: res.data.contentItemList.map(function (it) {
-              it.playDesc = it.playNum;
-              if (it.playDesc.includes("\u4E07")) {
-                it.playNum = Number(it.playDesc.split("\u4E07")[0]) * 1e4;
-              } else if (it.playDesc.includes("\u5343")) {
-                it.playNum = Number(it.playDesc.split("\u5343")[0]) * 1e3;
-              } else {
-                it.playNum = Number(it.playDesc);
-              }
-              return {
-                id: it.playlistId,
-                title: it.title,
-                artwork: it.imageUrl,
-                playCount: it.playNum
+          r = _context32.v;
+          return _context32.a(2, r ? {
+            isEnd: !r.data.hasNext,
+            data: r.data.contentItemList.map(function (n) {
+              return n.playDesc = n.playNum, n.playDesc.includes("\u4E07") ? n.playNum = Number(n.playDesc.split("\u4E07")[0]) * 1e4 : n.playDesc.includes("\u5343") ? n.playNum = Number(n.playDesc.split("\u5343")[0]) * 1e3 : n.playNum = Number(n.playDesc), {
+                id: n.playlistId,
+                title: n.title,
+                artwork: n.imageUrl,
+                playCount: n.playNum
               };
             }) || []
+          } : {
+            isEnd: !0,
+            musicList: []
           });
       }
     }, _callee32);
   }));
-  return _getRecommendSheetsByTag.apply(this, arguments);
+  return _we.apply(this, arguments);
 }
-function importMusicSheet(_x41) {
-  return _importMusicSheet.apply(this, arguments);
+function Ie(_x41) {
+  return _Ie.apply(this, arguments);
 }
-function _importMusicSheet() {
-  _importMusicSheet = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee33(urlLike) {
-    var res, contents, resinfo;
+function _Ie() {
+  _Ie = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee33(e) {
+    var t, a, r;
     return _regenerator().w(function (_context33) {
       while (1) switch (_context33.n) {
         case 0:
-          if (!(!urlLike.startsWith("http://") && !urlLike.startsWith("https://"))) {
+          if (!(!e.startsWith("http://") && !e.startsWith("https://"))) {
             _context33.n = 1;
             break;
           }
           return _context33.a(2, []);
         case 1:
           _context33.n = 2;
-          return matchPlaylist(urlLike);
+          return D(e);
         case 2:
-          res = _context33.v;
-          if (!(res.data.successCount === 0)) {
+          t = _context33.v;
+          if (!(t.data.successCount === 0)) {
             _context33.n = 3;
             break;
           }
           return _context33.a(2, []);
         case 3:
-          contents = res.data.haveCopyrightSongs.map(function (it) {
-            return it.contentId;
+          a = t.data.haveCopyrightSongs.map(function (n) {
+            return n.contentId;
           }).join(",") || "";
-          if (contents) {
+          if (a) {
             _context33.n = 4;
             break;
           }
           return _context33.a(2, []);
         case 4:
           _context33.n = 5;
-          return getSongInfo(contents);
+          return O(a);
         case 5:
-          resinfo = _context33.v;
-          if (resinfo.data) {
-            _context33.n = 6;
-            break;
-          }
-          return _context33.a(2, []);
-        case 6:
-          return _context33.a(2, resinfo.data.map(function (it) {
-            it.artistNames = it.singerList.map(function (t) {
-              return t.name;
-            }).join("/");
-            return formatMusicItem(it);
-          }));
+          r = _context33.v;
+          return _context33.a(2, r.data ? r.data.map(function (n) {
+            return n.artistNames = n.singerList.map(function (s) {
+              return s.name;
+            }).join("/"), l(n);
+          }) : []);
       }
     }, _callee33);
   }));
-  return _importMusicSheet.apply(this, arguments);
+  return _Ie.apply(this, arguments);
 }
-function getMusicComments(_x42) {
-  return _getMusicComments.apply(this, arguments);
+function ke(_x42) {
+  return _ke.apply(this, arguments);
 }
-function _getMusicComments() {
-  _getMusicComments = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee34(musicItem) {
-    var _a, _b, _c, res, formatCommentItem;
+function _ke() {
+  _ke = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee34(e) {
+    var r, n, s, t, a;
     return _regenerator().w(function (_context34) {
       while (1) switch (_context34.n) {
         case 0:
-          formatCommentItem = function _formatCommentItem(it) {
-            var _a2;
+          a = function _a(c) {
+            var o;
             return {
-              id: it.commentId,
-              nickName: it.user.nickName,
-              avatar: it.user.middleIcon,
-              comment: it.commentInfo,
-              like: it.opNumItem.thumbNum,
-              replies: ((_a2 = it == null ? void 0 : it.replyComments) == null ? void 0 : _a2.map(function (t) {
+              id: c.commentId,
+              nickName: c.user.nickName,
+              avatar: c.user.middleIcon,
+              comment: c.commentInfo,
+              like: c.opNumItem.thumbNum,
+              replies: ((o = c == null ? void 0 : c.replyComments) == null ? void 0 : o.map(function (i) {
                 return {
-                  id: t.replyId,
-                  nickName: t.user.nickName,
-                  avatar: t.user.middleIcon,
-                  comment: t.replyInfo,
-                  like: t.haveThumb
+                  id: i.replyId,
+                  nickName: i.user.nickName,
+                  avatar: i.user.middleIcon,
+                  comment: i.replyInfo,
+                  like: i.haveThumb
                 };
               })) || []
             };
           };
           _context34.n = 1;
-          return getComment(musicItem.id, 2, 50);
+          return C(e.id, 2, 50);
         case 1:
-          res = _context34.v;
-          if (res.data.hotComments) {
+          t = _context34.v;
+          if (t.data.hotComments) {
             _context34.n = 2;
             break;
           }
           return _context34.a(2, {
-            isEnd: true,
+            isEnd: !0,
             data: []
           });
         case 2:
           return _context34.a(2, {
-            isEnd: true,
-            data: ((_c = res.data.hotComments) == null ? void 0 : _c.map(formatCommentItem).concat((_b = (_a = res == null ? void 0 : res.data) == null ? void 0 : _a.comments) == null ? void 0 : _b.map(formatCommentItem))) || []
+            isEnd: !0,
+            data: ((s = t.data.hotComments) == null ? void 0 : s.map(a).concat((n = (r = t == null ? void 0 : t.data) == null ? void 0 : r.comments) == null ? void 0 : n.map(a))) || []
           });
       }
     }, _callee34);
   }));
-  return _getMusicComments.apply(this, arguments);
+  return _ke.apply(this, arguments);
 }
-function getDalbumSong(_x43, _x44) {
-  return _getDalbumSong.apply(this, arguments);
+function be(_x43, _x44) {
+  return _be.apply(this, arguments);
 }
-function _getDalbumSong() {
-  _getDalbumSong = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee35(dalbumItem, page) {
-    var _a, res;
+function _be() {
+  _be = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee35(e, t) {
+    var r, a;
     return _regenerator().w(function (_context35) {
       while (1) switch (_context35.n) {
         case 0:
           _context35.n = 1;
-          return getDAlbumSong(dalbumItem.id);
+          return F(e.id);
         case 1:
-          res = _context35.v;
+          a = _context35.v;
           return _context35.a(2, {
-            isEnd: true,
-            musicList: ((_a = res == null ? void 0 : res.data) == null ? void 0 : _a.songList.map(function (it) {
-              it.artistNames = it.singerList.map(function (t) {
-                return t.name;
-              }).join("/");
-              return formatMusicItem(it);
+            isEnd: !0,
+            musicList: ((r = a == null ? void 0 : a.data) == null ? void 0 : r.songList.map(function (n) {
+              return n.artistNames = n.singerList.map(function (s) {
+                return s.name;
+              }).join("/"), l(n);
             })) || []
           });
       }
     }, _callee35);
   }));
-  return _getDalbumSong.apply(this, arguments);
+  return _be.apply(this, arguments);
 }
 module.exports = {
   platform: "\u54AA\u5495",
@@ -1437,89 +1294,109 @@ module.exports = {
   srcUrl: "https://gitee.com/Domdkw/MusicFree-migu/raw/master/dist/migu-plugin.js",
   supportedSearchType: ["music", "album", "sheet", "artist", "lyric"],
   hints: {
-    // 导入歌单浮层上的提示
     importMusicSheet: ["\u82E5\u53EA\u5BFC\u5165\u4E86\u90E8\u5206\u6B4C\u66F2\uFF0C\u4EE3\u8868\u54AA\u5495\u97F3\u4E50\u6CA1\u6709\u6B64\u6B4C\u66F2\u7684\u7248\u6743\uFF0C\u65E0\u6CD5\u64AD\u653E\u3002\u5176\u4ED6\u95EE\u9898\u8BF7\u54A8\u8BE2560952574"]
   },
-  search: function search(query, page, type) {
+  search: function search(e, t, a) {
     return _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee15() {
+      var _t, _t2, _t3, _t4, _t5;
       return _regenerator().w(function (_context15) {
         while (1) switch (_context15.n) {
           case 0:
-            query = encodeURIComponent(query);
-            if (!(type === "music")) {
+            e = encodeURIComponent(e);
+            if (!(a === "music")) {
               _context15.n = 2;
               break;
             }
             _context15.n = 1;
-            return searchMusic(query, page);
+            return ae(e, t);
           case 1:
-            return _context15.a(2, _context15.v);
+            _t = _context15.v;
+            _context15.n = 15;
+            break;
           case 2:
-            if (!(type === "album")) {
+            if (!(a === "album")) {
               _context15.n = 4;
               break;
             }
             _context15.n = 3;
-            return searchAlbum(query, page);
+            return se(e, t);
           case 3:
-            return _context15.a(2, _context15.v);
+            _t2 = _context15.v;
+            _context15.n = 14;
+            break;
           case 4:
-            if (!(type === "artist")) {
+            if (!(a === "artist")) {
               _context15.n = 6;
               break;
             }
             _context15.n = 5;
-            return searchSinger(query, page);
+            return oe(e, t);
           case 5:
-            return _context15.a(2, _context15.v);
+            _t3 = _context15.v;
+            _context15.n = 13;
+            break;
           case 6:
-            if (!(type === "sheet")) {
+            if (!(a === "sheet")) {
               _context15.n = 8;
               break;
             }
             _context15.n = 7;
-            return searchPlaylist2(query, page);
+            return ne(e, t);
           case 7:
-            return _context15.a(2, _context15.v);
+            _t4 = _context15.v;
+            _context15.n = 12;
+            break;
           case 8:
-            if (!(type === "lyric")) {
+            if (!(a === "lyric")) {
               _context15.n = 10;
               break;
             }
             _context15.n = 9;
-            return searchLrc2(query, page);
+            return re(e, t);
           case 9:
-            return _context15.a(2, _context15.v);
+            _t5 = _context15.v;
+            _context15.n = 11;
+            break;
           case 10:
-            return _context15.a(2, {
+            _t5 = {
               data: [],
-              isEnd: true
-            });
+              isEnd: !0
+            };
+          case 11:
+            _t4 = _t5;
+          case 12:
+            _t3 = _t4;
+          case 13:
+            _t2 = _t3;
+          case 14:
+            _t = _t2;
+          case 15:
+            return _context15.a(2, _t);
         }
       }, _callee15);
     }))();
   },
-  getMediaSource: getMediaSource,
-  getAlbumInfo: function getAlbumInfo(albumItem, page) {
+  getMediaSource: ue,
+  getAlbumInfo: function getAlbumInfo(e, t) {
     return _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee16() {
       return _regenerator().w(function (_context16) {
         while (1) switch (_context16.n) {
           case 0:
-            if (!(albumItem.resourceType === "2003")) {
+            if (!(e.resourceType === "2003")) {
               _context16.n = 2;
               break;
             }
             _context16.n = 1;
-            return getAlbumSong(albumItem, page);
+            return pe(e, t);
           case 1:
             return _context16.a(2, _context16.v);
           case 2:
-            if (!(albumItem.resourceType === "5")) {
+            if (!(e.resourceType === "5")) {
               _context16.n = 4;
               break;
             }
             _context16.n = 3;
-            return getDalbumSong(albumItem, page);
+            return be(e, t);
           case 3:
             return _context16.a(2, _context16.v);
           case 4:
@@ -1528,45 +1405,52 @@ module.exports = {
       }, _callee16);
     }))();
   },
-  getArtistWorks: function getArtistWorks(artistItem, page, type) {
+  getArtistWorks: function getArtistWorks(e, t, a) {
     return _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee17() {
+      var _t6, _t7;
       return _regenerator().w(function (_context17) {
         while (1) switch (_context17.n) {
           case 0:
-            if (!(type === "music")) {
+            if (!(a === "music")) {
               _context17.n = 2;
               break;
             }
             _context17.n = 1;
-            return getSingerSong(artistItem, page);
+            return de(e, t);
           case 1:
-            return _context17.a(2, _context17.v);
+            _t6 = _context17.v;
+            _context17.n = 6;
+            break;
           case 2:
-            if (!(type === "album")) {
+            if (!(a === "album")) {
               _context17.n = 4;
               break;
             }
             _context17.n = 3;
-            return getSingerAlbum2(artistItem, page);
+            return le(e, t);
           case 3:
-            return _context17.a(2, _context17.v);
+            _t7 = _context17.v;
+            _context17.n = 5;
+            break;
           case 4:
-            return _context17.a(2, {
-              isEnd: true,
+            _t7 = {
+              isEnd: !0,
               data: []
-            });
+            };
           case 5:
-            return _context17.a(2);
+            _t6 = _t7;
+          case 6:
+            return _context17.a(2, _t6);
         }
       }, _callee17);
     }))();
   },
-  getLyric: getLyric2,
-  getTopLists: getTopLists,
-  getTopListDetail: getTopListDetail,
-  getMusicSheetInfo: getMusicSheetInfo,
-  getRecommendSheetTags: getRecommendSheetTags,
-  getRecommendSheetsByTag: getRecommendSheetsByTag,
-  importMusicSheet: importMusicSheet,
-  getMusicComments: getMusicComments
+  getLyric: ye,
+  getTopLists: he,
+  getTopListDetail: fe,
+  getMusicSheetInfo: ge,
+  getRecommendSheetTags: ve,
+  getRecommendSheetsByTag: we,
+  importMusicSheet: Ie,
+  getMusicComments: ke
 };
