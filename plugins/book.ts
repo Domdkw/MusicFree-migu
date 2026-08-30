@@ -111,9 +111,10 @@ async function getTopLists() {
     return rankList.map((item: any) => {
         const title = item.title || '', id = item.dataSource.id || '';
         const data = rankDataSource?.data?.[id].contents.map((it: any) => {
+            const name = it.txt || it.title || ''
             return {
                 id: it.resId || it.id || '',
-                title: it.txt || it.title || '',
+                title: name.split('|')[0],
                 coverImg: it.img,
             }
         }) || [];
@@ -138,7 +139,7 @@ async function getRecommendSheetTags() {
 function tsSheetFormat(item: any) {
     return {
         id: item.resId || item.id || '',
-        title: item.txt || item.title || '',
+        title: (item.txt || item.title || '').split('|')[0],
         description: item.txt2,
         coverImg: item.img,
         playCount: item.opNum.playNum,
@@ -177,7 +178,7 @@ async function getRecommendSheetsByTag(tagItem: any, page: number) {
 ///*
 module.exports = {
   platform: "咪咕听书",
-  version: "0.1.0",
+  version: "0.1.1",
   author: 'Domdkw',
   primaryKey: ["id", "singerId", "albumId", "copyrightId", "resourceType", "toneFlag", 'totalCount'],
   cacheControl: "cache",
