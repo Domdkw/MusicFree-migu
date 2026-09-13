@@ -1,14 +1,18 @@
-import { formatAlbumInfoItem, formatMusicItem } from './format';
+export const qualityMapping = [
+    ['standard', 'PQ'],
+    //['low', 'PQ'],
+    ['high', 'HQ'],
+    ['super', 'SQ'],
+];
+export const mtof = Object.fromEntries(qualityMapping.map(([key, value]) => [value, key]));
+export const ftom = Object.fromEntries(qualityMapping);
+
 
 import { 
   getComment as miguComment,
   getLyric as miguLyric,
   getRankInfo as miguRankDetail,
   getAlbumSong as listenbookSheet,
-  getRedirectUrl,
-  getPageTab,
-  getPageInfo,
-  getPageDataSource,
 } from 'migu-api-enhanced';
 
 export async function getMusicComments(musicItem: any) {
@@ -48,4 +52,13 @@ export async function getLyric(musicItem: any) {
       translation: res?.trc || undefined
     };
   }
+}
+
+export function isVip(it: any) {
+    return it?.showTags?.includes('vip');
+}
+
+export function formatSize(size: string) {
+    const num = Math.round(Number(size)/100000);
+    return `${num/10}MB`;
 }

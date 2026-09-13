@@ -1,3 +1,5 @@
+import { isVip } from "./publicMethod";
+
 export function formatAlbumInfoItem(it: any) {
   return {
     id: it.contentId,
@@ -8,6 +10,8 @@ export function formatAlbumInfoItem(it: any) {
     artwork: it.img3,
     albumId: it.albumId,
     lrc: it.lrcUrl,
+    //vip
+    isVip: isVip(it),
     // new
     singerList: it.singerList,
     resourceType: String(it.resourceType),
@@ -24,13 +28,40 @@ export function formatMusicItem(it: any) {
     artwork: 'https://d.musicapp.migu.cn' + it.img3,
     albumId: it.albumId,
     lrc: it.lrcUrl,
+    //vip
+    audioFormats: it.audioFormats,
+    isVip: isVip(it),
     // new
     singerList: it.singerList,
     resourceType: String(it.resourceType),
-    mvId: it.mvId,
-    ringToneId: it.ringToneId,
-    ringCopyrightId: it.ringCopyrightId,
     copyrightId: it.copyrightId,
     playNumDesc: it.playNumDesc,
+  };
+}
+
+export function formatSingerItem(it: any) {
+  return {
+    id: it.singerId,
+    name: it.singer,
+    fans: it.followNums,
+    description: it.summary,//it.detail
+    avatar: it.imgs[0].img,
+    worksNum: it.songNum,
+    //new
+    resourceType: it.resourceType,
+  };
+}
+
+export function formatAlbumItem(it: any) {
+  return {
+    id: it.albumId,
+    title: it.title,
+    artist: it.singer,
+    artistId: it.singerId,
+    artwork: it.imgItems[0].img,
+    date: it.publishDate,
+    // new
+    resourceType: String(it.resourceType),// 2003
+    totalCount: it.totalCount,
   };
 }
