@@ -18,6 +18,7 @@ import {
 } from "migu-api-enhanced";
 import { changeQuality } from "migu-api-enhanced/utils";
 import { importMusicSheet } from "./playlist";
+import { urlCache } from "./urlCache";
 //import { getLyric as miguLyric } from "../modules/lyric";
 
 import {
@@ -136,33 +137,44 @@ async function getMediaSource(musicItem: any, quality: string) {
         url = res?.data?.url || "";
     }
     if (!url) return {};
+    urlCache.add(musicItem.id, url);
     url = changeQuality(url, ftom[quality as keyof typeof ftom] || "PQ", 'PQ');
     return { url };
 }
 
 function getMusicInfo(musicItem: any) {
-  return {
-    qualities: (function (formats: string[]) {
-      const audioFormats: string[][] =
-        formats
-          .filter((f: any) => ["PQ", "LQ", "HQ", "SQ"].includes(f.formatType))
-          .map((f: any) => [f.formatType as string, f.asize as string]) || [];
+    const url = urlCache.get(musicItem.id);
+    if (!url) {
+        return {};
+    }
+    return {
+        qualities: (function (formats: string[]) {
+            const audioFormats: string[][] =
+                formats
+                    .filter((f: any) =>
+                        ["PQ", "LQ", "HQ", "SQ"].includes(f.formatType),
+                    )
+                    .map((f: any) => [
+                        f.formatType as string,
+                        f.asize as string,
+                    ]) || [];
 
-      if (audioFormats.length === 0) return {};
+            if (audioFormats.length === 0) return {};
 
-      const qlist: Record<string, any> = {};
-      for (const format of audioFormats) {
-        const [mgQ, size] = format;
-        const mfQ = mtof[mgQ] || "";
-        //if(mfQ) {
-        qlist[mfQ] = {
-          size: formatSize(size),
-        };
-        //}
-      }
-      return qlist;
-    })(musicItem.audioFormats),
-  };
+            const qlist: Record<string, any> = {};
+            for (const format of audioFormats) {
+                const [mgQ, size] = format;
+                const mfQ = mtof[mgQ] || "";
+                //if(mfQ) {
+                qlist[mfQ] = {
+                    url: changeQuality(url, mgQ || "PQ", "PQ"),
+                    size: formatSize(size),
+                };
+                //}
+            }
+            return qlist;
+        })(musicItem.audioFormats),
+    };
 }
 
 //info
