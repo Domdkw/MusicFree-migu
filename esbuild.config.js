@@ -17,6 +17,6 @@ esbuild.build({
     //minifySyntax: true,        // 压缩语法结构
     //minifyWhitespace: true,    // 移除空白字符
     drop: ['console', 'debugger'], // 移除 console 和 debugger 语句
-    external: ['axios'],
+    external: ['axios', 'crypto-js'],
 });
 

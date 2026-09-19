@@ -355,13 +355,12 @@ async function getDalbumSong(dalbumItem: any, page: number) {
 ///*
 module.exports = {
     platform: "咪咕音乐",
-    version: "0.2.6",
+    version: "0.3.0",
     author: "Domdkw",
     primaryKey: [
         "id",
-        "Murl",
-        "audioFormats",
         "isVip",
+        "audioFormats",
         "singerId",
         "albumId",
         "copyrightId",
@@ -375,9 +374,22 @@ module.exports = {
     hints: {
         // 导入歌单浮层上的提示
         importMusicSheet: [
+            "咪咕账号导入我喜欢歌单，需在用户变量配置用户名和密码，然后此处输入`login`即可",
             "若只导入了部分歌曲，代表咪咕音乐没有此歌曲的版权，无法播放。其他问题请咨询560952574",
         ],
     },
+    userVariables: [
+        {
+            key: "username",
+            name: "用户名",
+            hint: "咪咕账号用户名",
+        },
+        {
+            key: "password",
+            name: "密码",
+            hint: "咪咕账号密码",
+        },
+    ],
 
     async search(query: string, page: number, type: string) {
         query = encodeURIComponent(query);

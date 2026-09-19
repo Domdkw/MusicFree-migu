@@ -2,7 +2,6 @@
   "name": "MusicFreePlugins",
   "version": "1.0.0",
   "description": "MusicFree插件",
-
   "main": "dist/plugin.js",
   "scripts": {
     "serve": "http-server .",
@@ -21,14 +20,15 @@
     "@babel/preset-env": "^7.23.0",
     "@types/crypto-js": "^4.1.1",
     "@types/he": "^1.1.2",
+    "@types/node": "^18.19.130",
     "esbuild": "^0.28.1",
     "ts-node": "^10.9.1",
-    "typescript": "^4.9.4"
+    "typescript": "^5.9.3"
   },
   "dependencies": {
     "axios": "^0.27.2",
     "buffer": "^6.0.3",
-    "migu-api-enhanced": "^2.27.4"
+    "migu-api-enhanced": "file:../migu-api-enhanced/migu-api-enhanced-2.27.5.tgz"
   },
   "allowScripts": {
     "esbuild": true

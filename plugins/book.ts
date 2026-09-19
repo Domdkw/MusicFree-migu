@@ -1,6 +1,6 @@
 import { 
   getAlbumSong as listenbookSheet,
-  getRedirectUrl,
+  getUrlV1,
   getPageTab,
   getPageInfo,
   getPageDataSource,
@@ -77,7 +77,7 @@ async function getMediaSource(musicItem: any, quality: string) {
         mgQuality = 'PQ';
         break;
     }
-    const url = await getRedirectUrl(musicItem.id, mgQuality, musicItem.copyrightId || '', false);
+    const url = await getUrlV1(musicItem.id, musicItem.copyrightId || '', mgQuality);
     return {url: url || ""};
 }
 
