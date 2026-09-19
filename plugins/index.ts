@@ -252,6 +252,11 @@ async function getMusicSheetInfo(musicSheetItem: any, page: number) {
             isEnd: res?.data.totalCount - 50 * page <= 0,
             musicList:
                 res?.data.songList.map(function (it: any) {
+                    it.artistNames = it.singerList
+                        .map(function (t: any) {
+                            return t.name;
+                        })
+                        .join("/");
                     return formatMusicItem(it);
                 }) || [],
         };
@@ -303,7 +308,7 @@ async function getRecommendSheetTags() {
 }
 
 async function getRecommendSheetsByTag(tagItem: any, page: number) {
-    let defaultTagId;
+    let defaultTagId:string;
     if (!tagItem.id) {
         const tags = await miguSheetTags(false);
         defaultTagId = tags?.data.contentItemList[0].tagId;
