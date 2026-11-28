@@ -145,17 +145,17 @@ async function getRecommendSheetTags() {
     const tagList = (await getBookPage())?.horizon as object[] || [];
     const waterfallTags = (await getBookPage())?.waterfall as object[] || [];
     return {
-        pinned: waterfallTags.map((item: any) => ({
+        pinned: (waterfallTags || []).map((item: any) => ({
             title: (item.title||'').replace('页', '页瀑布'),
             //瀑布流标签
             id: 'W)' + item?.list?.[0]?.components?.[0]?.dataSource?.id || '',
         })),
-        data: tagList.map((item: any) => ({
-            title: item.title,
-            data: item.list.map((it: any) => ({
-                title: it.title,
+        data: (tagList || []).map((item: any) => ({
+            title: item.title || '',
+            data: (item.list || []).map((it: any) => ({
+                title: it.title || '',
                 //普通标签
-                id: 'H)' + it.components[0].dataSource.id,
+                id: 'H)' + it.components?.[0]?.dataSource?.id || '',
             })),
         })),
     }
@@ -220,8 +220,8 @@ async function search(query: string, page: number, type: string) {
     const data = res.data;
     const hasNext = data.hasNext;
     const items = data.items || [];
-    return { data: items.map((it:any): Partial<IAlbum.IAlbumItem> => ({
-        id: it.longAudio.albumId,
+    return { data: (items || []).map((it:any): Partial<IAlbum.IAlbumItem> => ({
+        id: it.longAudio.albumId || '',
         title: it.longAudio.title || '',
         artist: it.longAudio?.singer.replace(/\|/g, '') || '、',
         artwork: it.longAudio?.imgItems?.[1]?.img || '',
@@ -233,7 +233,7 @@ async function search(query: string, page: number, type: string) {
 ///*
 module.exports = {
   platform: "咪咕听书",
-  version: "0.2.0",
+  version: "0.2.1",
   author: 'Domdkw',
   primaryKey: ["id", "singerId", "albumId", "copyrightId", "resourceType", "toneFlag", 'totalCount'],
   cacheControl: "cache",

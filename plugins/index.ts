@@ -40,7 +40,7 @@ async function searchMusic(query: string, page: number) {
 
     const data = res.data;
     const hasNext = data.hasNext;
-    const items = data.items;
+    const items = data.items || [];
     const list = items.map(function (it: any) {
         const item = it.song;
         item.artistNames = item.singerList.map((t: any) => t.name).join("/");
@@ -50,7 +50,7 @@ async function searchMusic(query: string, page: number) {
 }
 async function searchPlaylist(query: string, page: number) {
     const res = await miguSearchPlaylist(query, page);
-    const list = res.data.items.map(function (it: any) {
+    const list = (res.data.items || []).map(function (it: any) {
         const item = it.musicList;
         return {
             id: item.musicListId,
@@ -63,7 +63,7 @@ async function searchPlaylist(query: string, page: number) {
 }
 async function searchLrc(query: string, page: number) {
     const res = await miguSearchLrc(query, page);
-    const list = res.data.items.map(function (it: any) {
+    const list = (res.data.items || []).map(function (it: any) {
         const item = it.song;
         const artistNameList = item.singerList.map(function (t: any) {
             return t.name;
@@ -79,7 +79,7 @@ async function searchAlbum(query: string, page: number) {
 
     const data = res.data;
     const hasNext = data.hasNext;
-    const items = data.items;
+    const items = data.items || [];
     const list = items.map(function (i: any) {
         const type = Object.keys(i)[0];
         if (type === "album") {
@@ -108,7 +108,7 @@ async function searchSinger(query: string, page: number) {
 
     const data = res.data;
     const hasNext = data.hasNext;
-    const items = data.items;
+    const items = data.items || [];
     const list = items.map(function (it: any) {
         const item = it.singer;
         return formatSingerItem(item);
@@ -200,7 +200,7 @@ async function getSingerSong(artistItem: any, page: number) {
         return formatMusicItem(songItem);
     });
     return {
-        isEnd: list.length < 20, // 假设每页20条
+        isEnd: list.length < 20, // 每页20条
         data: list,
     };
 }
@@ -232,7 +232,7 @@ async function getMusicSheetInfo(musicSheetItem: any, page: number) {
         return {
             isEnd: res?.data.totalCount - 50 * page <= 0,
             musicList:
-                res?.data.songList.map(function (it: any) {
+                (res?.data?.songList || []).map(function (it: any) {
                     it.artistNames = it.singerList
                         .map(function (t: any) {
                             return t.name;
@@ -246,9 +246,9 @@ async function getMusicSheetInfo(musicSheetItem: any, page: number) {
 
 async function getTopLists() {
     const res = await miguRankIndex();
-    return res.data.contents.map(function (it: any) {
-        const title = it.style;
-        const data = it.contents.map(function (t: any) {
+    return (res?.data?.contents || []).map(function (it: any) {
+        const title = it.style || '';
+        const data = (it.contents || []).map(function (t: any) {
             return { title: t.rankName, id: t.rankId, coverImg: t.imageUrl };
         });
         return { title, data };
@@ -262,7 +262,7 @@ async function getTopListDetail(topListItem: any) {
     return {
         isEnd: !res.data.hasNextPage,
         musicList:
-            res.data.contents.map(function (it: any) {
+            (res.data.contents || []).map(function (it: any) {
                 const song = JSON.parse(it.songData);
                 song.artistNames = song.singerList
                     .map((t: any) => t.name)
@@ -275,13 +275,13 @@ async function getTopListDetail(topListItem: any) {
 
 async function getRecommendSheetTags() {
     const res = await miguSheetTags(true);
-    const pinned = res.data.contentItemList.map(function (it: any) {
-        return { title: it.tagName, id: it.tagId };
+    const pinned = (res?.data?.contentItemList || []).map(function (it: any) {
+        return { title: it.tagName || '', id: it.tagId || '' };
     });
-    const moreTag = res.data.moreTag.map(function (it: any) {
-        const title = it.title;
-        const data = it.tagList.map(function (t: any) {
-            return { title: t.tagName, id: t.tagId };
+    const moreTag = (res?.data?.moreTag || []).map(function (it: any) {
+        const title = it.title || '';
+        const data = (it.tagList || []).map(function (t: any) {
+            return { title: t.tagName || '', id: t.tagId || '' };
         });
         return { title, data };
     });
@@ -303,7 +303,7 @@ async function getRecommendSheetsByTag(tagItem: any, page: number) {
     return {
         isEnd: !res.data.hasNext,
         data:
-            res.data.contentItemList.map(function (it: any) {
+            (res?.data?.contentItemList || []).map(function (it: any) {
                 it.playDesc = it.playNum;
                 if (it.playDesc.includes("万")) {
                     it.playNum = Number(it.playDesc.split("万")[0]) * 10000;
@@ -327,7 +327,7 @@ async function getDalbumSong(dalbumItem: any, page: number) {
     return {
         isEnd: true,
         musicList:
-            res?.data?.songList.map(function (it: any) {
+            (res?.data?.songList || []).map(function (it: any) {
                 it.artistNames = it.singerList
                     .map(function (t: any) {
                         return t.name;
