@@ -377,7 +377,8 @@ module.exports = {
     ],
 
     async search(query: string, page: number, type: string) {
-        query = encodeURIComponent(query);
+        // axios 自动编码
+        //query = encodeURIComponent(query);
         if (type === "music") {
             return await searchMusic(query, page);
         } else if (type === "album") {
