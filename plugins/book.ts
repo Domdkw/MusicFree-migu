@@ -237,7 +237,7 @@ module.exports = {
   author: 'Domdkw',
   primaryKey: ["id", "singerId", "albumId", "copyrightId", "resourceType", "toneFlag", 'totalCount'],
   cacheControl: "cache",
-  srcUrl: 'https://gitee.com/Domdkw/MusicFree-migu/raw/master/dist/migu-book.js',
+  srcUrl: 'https://raw.giteeusercontent.com/Domdkw/MusicFree-migu/raw/master/dist/migu-book.js',
   supportedSearchType: ["album"],
 
   search,
