@@ -5,11 +5,12 @@ import {
   getPageInfo,
   getPageDataSource,
   getPageScroll,
+  searchLongAudio,
 } from 'migu-api-enhanced';
 import { changeQuality } from 'migu-api-enhanced/utils';
 
-import { formatAlbumInfoItem, formatMusicItem } from './format';
-import { getMusicComments, getLyric } from './publicMethod';
+import { formatAlbumInfoItem } from './format';
+import { getMusicComments, getLyric, getAlbumSong as getAlbumInfo } from './publicMethod';
 
 const Cache = new Map<string, any>();
 
@@ -211,8 +212,24 @@ async function getRecommendSheetsByTag(tagItem: any, page: number) {
     return {isEnd: true, data: []};
 }
 
-
-
+async function search(query: string, page: number, type: string) {
+    if(type !== 'album') {
+        return {isEnd: true, data: []};
+    }
+    const res = await searchLongAudio(query, page ?? 1);
+    const data = res.data;
+    const hasNext = data.hasNext;
+    const items = data.items || [];
+    return { data: items.map((it:any): Partial<IAlbum.IAlbumItem> => ({
+        id: it.longAudio.albumId,
+        title: it.longAudio.title || '',
+        artist: it.longAudio?.singer.replace(/\|/g, '') || '、',
+        artwork: it.longAudio?.imgItems?.[1]?.img || '',
+        date: it.longAudio?.publishTime || '',
+        description: it.longAudio?.summary || '',
+    })), isEnd: !hasNext };
+}
+//console.dir(await search('盗墓笔记', 1, 'album'));
 ///*
 module.exports = {
   platform: "咪咕听书",
@@ -221,8 +238,10 @@ module.exports = {
   primaryKey: ["id", "singerId", "albumId", "copyrightId", "resourceType", "toneFlag", 'totalCount'],
   cacheControl: "cache",
   srcUrl: 'https://gitee.com/Domdkw/MusicFree-migu/raw/master/dist/migu-book.js',
-  supportedSearchType: ["music", "album", "sheet", "artist", "lyric"],
+  supportedSearchType: ["album"],
 
+  search,
+  getAlbumInfo,
   getMediaSource,
   getLyric,
   getTopLists,

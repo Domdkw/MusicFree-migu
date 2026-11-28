@@ -10,7 +10,6 @@ import {
     getSquareListByTag,
     getSingerAlbum as miguSingerAlbum,
     getDAlbumSong as miguDalbumSong,
-    getAlbumSong as miguAlbumSong,
     getSingerSong as miguSingerSong,
     searchSinger as miguSearchSinger,
     searchAlbum as miguSearchAlbum,
@@ -22,7 +21,6 @@ import { urlCache } from "./urlCache";
 //import { getLyric as miguLyric } from "../modules/lyric";
 
 import {
-    formatAlbumInfoItem,
     formatMusicItem,
     formatSingerItem,
     formatAlbumItem,
@@ -33,6 +31,7 @@ import {
     ftom,
     mtof,
     formatSize,
+    getAlbumSong,
 } from "./publicMethod";
 
 // 搜索音乐
@@ -177,24 +176,6 @@ function getMusicInfo(musicItem: any) {
     };
 }
 
-//info
-async function getAlbumSong(albumItem: any, page: number) {
-    const res = await miguAlbumSong(albumItem.id, page || 1);
-    const songList = res?.data?.songList || [];
-    const list = songList.map(function (it: any) {
-        const item = it;
-        item.artistNames = item.singerList
-            .map(function (t: any) {
-                return t.name;
-            })
-            .join("/");
-        return formatAlbumInfoItem(item);
-    });
-    return {
-        isEnd: page * 50 >= res?.data?.totalCount || 0, // 专辑歌曲通常一次性返回
-        musicList: list,
-    };
-}
 
 async function getSingerSong(artistItem: any, page: number) {
     const res = await miguSingerSong(artistItem.id, page || 1);
@@ -359,7 +340,7 @@ async function getDalbumSong(dalbumItem: any, page: number) {
 ///*
 module.exports = {
     platform: "咪咕音乐",
-    version: "0.3.0",
+    version: "0.3.1",
     author: "Domdkw",
     primaryKey: [
         "id",
