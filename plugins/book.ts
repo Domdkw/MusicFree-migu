@@ -137,9 +137,7 @@ async function getTopLists() {
         return {title, data}
     })
 }
-async function getTopListDetail(topListItem: any, page: number) {
-    return await getMusicSheetInfo(topListItem, page);
-}
+const getTopListDetail = getMusicSheetInfo;
 
 async function getRecommendSheetTags() {
     const tagList = (await getBookPage())?.horizon as object[] || [];
@@ -160,7 +158,7 @@ async function getRecommendSheetTags() {
         })),
     }
 }
-function tsSheetFormat(item: any) {
+function toSheetFormat(item: any) {
     return {
         id: item.resId || item.id || '',
         title: (item.txt || item.title || '').split('|')[0],
@@ -177,14 +175,14 @@ async function getHorizonSheet(id: string, page: number){
     const sheet = res?.data?.[id]?.contents || [];
     return {
         isEnd: true,
-        data: sheet.map((item: any) => (tsSheetFormat(item))),
+        data: sheet.map(toSheetFormat),
     }
 }
 async function getWaterfallSheet(id: string, page: number){
     const waterfallData = await getPageScroll(id, page || 1, 30);
     return {
         isEnd: !waterfallData?.data?.hasNextPage || waterfallData?.data?.contents?.length === 0,
-        data: waterfallData?.data?.contents.map((item: any) => (tsSheetFormat(item))),
+        data: waterfallData?.data?.contents.map(toSheetFormat),
     }
 }
 async function getNullTagRecommendSheet(page: number) {

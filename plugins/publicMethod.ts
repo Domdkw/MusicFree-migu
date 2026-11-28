@@ -43,9 +43,9 @@ export async function getMusicComments(musicItem: any) {
   return {
     isEnd: true,
     data:
-      res.data.hotComments
+      (res?.data?.hotComments || [])
         ?.map(formatCommentItem)
-        .concat(res?.data?.comments?.map(formatCommentItem)) || [],
+        .concat((res?.data?.comments || []).map(formatCommentItem)),
   };
 }
 
