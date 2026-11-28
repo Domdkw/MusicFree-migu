@@ -121,13 +121,13 @@ async function getMediaSource(musicItem: any, quality: string) {
     //const mgQuality = ftom[quality] || 'PQ';
 
     let url = "";
-    if (!!musicItem.isVip) {
+    if (musicItem.isVip) {
         const res = await getUrlH5V24(
             musicItem.id,
             musicItem.copyrightId || "",
             "PQ",
         );
-        url = res?.data?.url || "";
+        url = res.data?.url || "";
     } else {
         const res = await getUrlV1(
             musicItem.id,
@@ -275,7 +275,7 @@ async function getTopLists() {
 }
 async function getTopListDetail(topListItem: any) {
     const res = await miguRankDetail(topListItem.id, topListItem.page);
-    if (!res) {
+    if (!res?.data?.contents) {
         return { isEnd: true, musicList: [] };
     }
     return {
@@ -356,7 +356,6 @@ async function getDalbumSong(dalbumItem: any, page: number) {
             }) || [],
     };
 }
-
 ///*
 module.exports = {
     platform: "咪咕音乐",

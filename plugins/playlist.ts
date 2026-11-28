@@ -1,7 +1,7 @@
 import axios from "axios";
 import {
     matchPlaylist,
-    getSongInfo as miguSongInfo,
+    getSongInfoByContentIds as miguSongInfo,
     getPlaylistSong,
 	getPacmToken,
 	getUserLikeList,
@@ -20,7 +20,7 @@ async function importFromLogin(){
 
 	if(!username || !password) return [];
 	
-	const unionRes = await loginNP.authn(username, password);
+	const unionRes = await loginNP.authn(username, password) as Record<string, any>;
 	if('error' in unionRes) return [];
 	if(unionRes.status !== 2000) return [];
 	

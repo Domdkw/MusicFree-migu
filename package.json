@@ -6,7 +6,7 @@
   "scripts": {
     "serve": "http-server .",
     "build:json": "tsc & node ./src/generate.js",
-    "build": "node ./esbuild.config.js && npx babel dist -d dist --copy-files && node ./minify.config.js"
+    "build": "bun run ./esbuild.config.js && bun run babel dist -d dist --copy-files && bun run ./minify.config.js"
   },
   "keywords": [],
   "author": {
@@ -28,7 +28,7 @@
   "dependencies": {
     "axios": "^0.27.2",
     "buffer": "^6.0.3",
-    "migu-api-enhanced": "file:../migu-api-enhanced/migu-api-enhanced-2.27.5.tgz"
+    "migu-api-enhanced": "2.28.3"
   },
   "allowScripts": {
     "esbuild": true

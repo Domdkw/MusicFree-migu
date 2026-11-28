@@ -7,7 +7,7 @@ export function formatAlbumInfoItem(it: any) {
     artist: it.artistNames,
     album: it.album,
     duration: it.duration,
-    artwork: it.img3,
+    artwork: 'https://d.musicapp.migu.cn' + it.img2,
     albumId: it.albumId,
     lrc: it.lrcUrl,
     //vip
@@ -25,7 +25,7 @@ export function formatMusicItem(it: any) {
     artist: it.artistNames,
     album: it.album,
     duration: it.duration,
-    artwork: 'https://d.musicapp.migu.cn' + it.img3,
+    artwork: 'https://d.musicapp.migu.cn' + it.img2,
     albumId: it.albumId,
     lrc: it.lrcUrl,
     //vip
