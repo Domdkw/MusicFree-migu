@@ -10,7 +10,13 @@ import {
 import { changeQuality } from 'migu-api-enhanced/utils';
 
 import { formatAlbumInfoItem } from './format';
-import { getMusicComments, getLyric, getAlbumSong as getAlbumInfo } from './publicMethod';
+import {
+    getMusicComments,
+    getLyric,
+    getAlbumInfo,
+    importMusicItem,
+} from "./publicMethod";
+import { importMusicSheet } from "./playlist";
 
 const Cache = new Map<string, any>();
 
@@ -92,9 +98,6 @@ async function getMusicSheetInfo(musicSheetItem: any, page: number) {
   const res = await listenbookSheet(musicSheetItem.id, page || 1);
   const songList = res?.data?.songList || [];
   const list = songList.map(function(item: any) {
-    item.artistNames = item.singerList.map(function(t: any) {
-        return t.name;
-    }).join("/");
     return formatAlbumInfoItem(item);
   });
   return {
@@ -231,7 +234,7 @@ async function search(query: string, page: number, type: string) {
 ///*
 module.exports = {
   platform: "咪咕听书",
-  version: "0.2.1",
+  version: "0.2.2",
   author: 'Domdkw',
   primaryKey: ["id", "singerId", "albumId", "copyrightId", "resourceType", "toneFlag", 'totalCount'],
   cacheControl: "cache",
@@ -248,6 +251,8 @@ module.exports = {
   getRecommendSheetTags,
   getRecommendSheetsByTag,
   getMusicComments,
+  importMusicItem,
+  importMusicSheet,
 };
 //*/
 //console.log(await getRecommendSheetsByTag({id: ''}, 1))

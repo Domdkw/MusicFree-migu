@@ -1,10 +1,18 @@
 import { isVip } from "./publicMethod";
 
+// 优先使用调用方传入的 artistNames，否则由 singerList 拼接
+function getArtistNames(it: any) {
+  return (
+    it.artistNames ||
+    (it.singerList || []).map((t: any) => t.name).join("/")
+  );
+}
+
 export function formatAlbumInfoItem(it: any) {
   return {
     id: it.contentId,
     title: it.songName,
-    artist: it.artistNames,
+    artist: getArtistNames(it),
     album: it.album,
     duration: it.duration,
     artwork: 'https://d.musicapp.migu.cn' + it.img2,
@@ -22,7 +30,7 @@ export function formatMusicItem(it: any) {
   return {
     id: it.contentId,
     title: it.songName,
-    artist: it.artistNames,
+    artist: getArtistNames(it),
     album: it.album,
     duration: it.duration,
     artwork: 'https://d.musicapp.migu.cn' + it.img2,

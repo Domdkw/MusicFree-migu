@@ -6,8 +6,10 @@ import {
 	getPacmToken,
 	getUserLikeList,
 	getUserHomePage,
+    getAlbumSong,
 } from "migu-api-enhanced";
 import { loginNP } from "migu-api-enhanced/login";
+import { getHost } from "./publicMethod";
 
 import { formatMusicItem } from "./format";
 
@@ -65,16 +67,8 @@ async function importFromLogin(){
 			page++;
 		}
 	}
-
-	return likeList.map((it: any) => {
-        it.artistNames = it.singerList
-            .map(function (t: any) {
-                return t.name;
-            })
-            .join("/");
-        return formatMusicItem(it);
-    }) || [];
-
+	return likeList.map((it: any) => formatMusicItem(it));
+    
 	}catch(err){
 		return console.warn(err);
 	}
@@ -98,39 +92,37 @@ async function mgPL(urlLike: string) {
 	}
 
 	//raw
-	if(!rawUrl.includes('playlist')) return [];
-	let id = '';
-	const mkeys = ['id=',  'playlistId=', 'contentId='];
-	for(let i = 0; i < mkeys.length; i++){
-		if(rawUrl.includes(mkeys[i])){
-			id = rawUrl.split(mkeys[i])[1];
-			id = id.split('&')[0];
-			break;
-		}
-	}
-	if(!id) return [];
-	id = id.trim();
-	let songItems: object[] = [], page = 1;
-
-	while(page <= 100){ // 最多100页
-		const res = await getPlaylistSong(id, page, 50);
-		if(!res.data) break;
-		if(!res.data.totalCount) break;
-		songItems.push(...res.data.songList);
-		if(page*50 >= res.data.totalCount){
-			break;
-		}else{
-			page++;
-		}
-	}
-	return songItems.map((it: any) => {
-        it.artistNames = it.singerList
-            .map(function (t: any) {
-                return t.name;
-            })
-            .join("/");
-        return formatMusicItem(it);
-    }) || [];
+	const params = Object.fromEntries(
+        rawUrl
+            .slice(rawUrl.lastIndexOf("?") + 1)
+            .split("&")
+            .map((it) => it.split("=")),
+    );
+	let id = "", songItems: object[] = [], page = 1;
+    async function forFetchInfo(fetchFn: CallableFunction, nameSpace: string, formatFn: CallableFunction){
+        while (page <= 100) {
+            // 最多100页
+            const res = await fetchFn(id, page, 50);
+            if (!res.data) break;
+            if (!res.data.totalCount) break;
+            songItems = songItems.concat(
+                res.data?.[nameSpace]?.map(formatFn) || [],
+            );
+            if (page * 50 >= res.data.totalCount) {
+                break;
+            } else {
+                page++;
+            }
+        }
+    }
+    if (rawUrl.includes('playlist')) {
+        id = params?.id || params?.playlistId || params?.contentId || "";
+        await forFetchInfo(getPlaylistSong, 'songList', formatMusicItem);
+    } else if (rawUrl.includes('album')) {
+        id = params?.id || params?.albumId || params?.contentId || "";
+        await forFetchInfo(getAlbumSong, 'songList', formatMusicItem);
+    }
+    return songItems;
 }
 
 export async function importMusicSheet(urlLike: string) {
@@ -142,7 +134,7 @@ export async function importMusicSheet(urlLike: string) {
     }
 
 	//mg
-	if (urlLike.split("://")[1].split('/')[0].includes(".migu.cn")) {
+	if (getHost(urlLike).includes(".migu.cn")) {
 		return await mgPL(urlLike);
 	}
 	//mg-end
@@ -153,9 +145,7 @@ export async function importMusicSheet(urlLike: string) {
     }
     const contents =
         res.data.haveCopyrightSongs
-            .map(function (it: any) {
-                return it.contentId;
-            })
+            .map((it: any) => it.contentId || "")
             .join(",") || "";
     //console.log(contents);
     if (!contents) {
@@ -165,13 +155,5 @@ export async function importMusicSheet(urlLike: string) {
     if (!resinfo.data) {
         return [];
     }
-    return resinfo.data.map(function (it: any) {
-        it.artistNames = it.singerList
-            .map(function (t: any) {
-                return t.name;
-            })
-            .join("/");
-        return formatMusicItem(it);
-    });
+    return resinfo.data.map(formatMusicItem);
 }
-//console.log(await importFromLogin());

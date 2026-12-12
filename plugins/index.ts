@@ -9,7 +9,6 @@ import {
     getSquareTag as miguSheetTags,
     getSquareListByTag,
     getSingerAlbum as miguSingerAlbum,
-    getDAlbumSong as miguDalbumSong,
     getSingerSong as miguSingerSong,
     searchSinger as miguSearchSinger,
     searchAlbum as miguSearchAlbum,
@@ -31,7 +30,8 @@ import {
     ftom,
     mtof,
     formatSize,
-    getAlbumSong,
+    getAlbumInfo,
+    importMusicItem
 } from "./publicMethod";
 
 // 搜索音乐
@@ -42,9 +42,7 @@ async function searchMusic(query: string, page: number) {
     const hasNext = data.hasNext;
     const items = data.items || [];
     const list = items.map(function (it: any) {
-        const item = it.song;
-        item.artistNames = item.singerList.map((t: any) => t.name).join("/");
-        return formatMusicItem(item);
+        return formatMusicItem(it.song);
     });
     return { data: list, isEnd: !hasNext };
 }
@@ -64,12 +62,7 @@ async function searchPlaylist(query: string, page: number) {
 async function searchLrc(query: string, page: number) {
     const res = await miguSearchLrc(query, page);
     const list = (res.data.items || []).map(function (it: any) {
-        const item = it.song;
-        const artistNameList = item.singerList.map(function (t: any) {
-            return t.name;
-        });
-        item.artistNames = artistNameList.join("/");
-        return formatMusicItem(item);
+        return formatMusicItem(it.song);
     });
     return { data: list, isEnd: !res.data.hasNext };
 }
@@ -191,13 +184,7 @@ async function getSingerSong(artistItem: any, page: number) {
         return { isEnd: true, musicList: [] };
     }
     const list = songList.map(function (it: any) {
-        const songItem = it.songItem;
-        songItem.artistNames = songItem.singerList
-            .map(function (t: any) {
-                return t.name;
-            })
-            .join("/");
-        return formatMusicItem(songItem);
+        return formatMusicItem(it.songItem);
     });
     return {
         isEnd: list.length < 20, // 每页20条
@@ -233,11 +220,6 @@ async function getMusicSheetInfo(musicSheetItem: any, page: number) {
             isEnd: res?.data.totalCount - 50 * page <= 0,
             musicList:
                 (res?.data?.songList || []).map(function (it: any) {
-                    it.artistNames = it.singerList
-                        .map(function (t: any) {
-                            return t.name;
-                        })
-                        .join("/");
                     return formatMusicItem(it);
                 }) || [],
         };
@@ -264,9 +246,6 @@ async function getTopListDetail(topListItem: any) {
         musicList:
             (res.data.contents || []).map(function (it: any) {
                 const song = JSON.parse(it.songData);
-                song.artistNames = song.singerList
-                    .map((t: any) => t.name)
-                    .join("/");
                 song.img3 = song.img3.replace("https://d.musicapp.migu.cn", "");
                 return formatMusicItem(song);
             }) || [],
@@ -321,26 +300,10 @@ async function getRecommendSheetsByTag(tagItem: any, page: number) {
             }) || [],
     };
 }
-
-async function getDalbumSong(dalbumItem: any, page: number) {
-    const res = await miguDalbumSong(dalbumItem.id);
-    return {
-        isEnd: true,
-        musicList:
-            (res?.data?.songList || []).map(function (it: any) {
-                it.artistNames = it.singerList
-                    .map(function (t: any) {
-                        return t.name;
-                    })
-                    .join("/");
-                return formatMusicItem(it);
-            }) || [],
-    };
-}
 ///*
 module.exports = {
     platform: "咪咕音乐",
-    version: "0.3.1",
+    version: "0.3.2",
     author: "Domdkw",
     primaryKey: [
         "id",
@@ -397,13 +360,7 @@ module.exports = {
         };
     },
     getMediaSource,
-    async getAlbumInfo(albumItem: any, page: number) {
-        if (albumItem.resourceType === "2003") {
-            return await getAlbumSong(albumItem, page);
-        } else if (albumItem.resourceType === "5") {
-            return await getDalbumSong(albumItem, page);
-        }
-    },
+    getAlbumInfo,
     async getArtistWorks(artistItem: any, page: number, type: string) {
         if (type === "music") {
             return await getSingerSong(artistItem, page);
@@ -422,6 +379,7 @@ module.exports = {
     importMusicSheet,
     getMusicComments,
     getMusicInfo,
+    importMusicItem,
 };
 //*/
 //console.log((await getMusicInfo(JSON.parse('{"id":"600902000006889366","title":"晴天","artist":"周杰伦","album":"叶惠美","duration":270,"artwork":"https://d.musicapp.migu.cn/data/oss/resource/00/4t/9y/679feb591df148ddbc1e98110cd108de.webp","albumId":"8592","lrc":"https://d.musicapp.migu.cn/data/oss/resource/00/5b/o7/70896c574ad040789a981d164fe24ff9","audioFormats":[{"resourceType":"2","formatType":"PQ","showTags":["vip"],"isize":"4317311","asize":"4317311","iformat":"020007","aformat":"020007"},{"resourceType":"2","formatType":"HQ","showTags":["vip"],"isize":"10792962","asize":"10792962","iformat":"020010","aformat":"020010"},{"resourceType":"E","formatType":"SQ","showTags":["vip"],"isize":"31931278","asize":"31529675","iformat":"011003","aformat":"011002"},{"resourceType":"2","formatType":"Z3D","showTags":["vip"],"isize":"11603556","asize":"71380604","iformat":"020025","aformat":"020024"}],"isVip":true,"singerList":[{"id":"112","name":"周杰伦","img":"https://d.musicapp.migu.cn/data/oss/resource/00/5l/4k/180c79991fbb4dfb8e664adc2befc0b4.webp","nameSpelling":"zhoujielun"}],"resourceType":"2","copyrightId":"60054701923","playNumDesc":"7.0亿"}'))))
