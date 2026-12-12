@@ -233,26 +233,42 @@ async function search(query: string, page: number, type: string) {
 //console.dir(await search('盗墓笔记', 1, 'album'));
 ///*
 module.exports = {
-  platform: "咪咕听书",
-  version: "0.2.2",
-  author: 'Domdkw',
-  primaryKey: ["id", "singerId", "albumId", "copyrightId", "resourceType", "toneFlag", 'totalCount'],
-  cacheControl: "cache",
-  srcUrl: 'https://raw.giteeusercontent.com/Domdkw/MusicFree-migu/raw/master/dist/migu-book.js',
-  supportedSearchType: ["album"],
+    platform: "咪咕听书",
+    version: "0.2.2",
+    author: "Domdkw",
+    primaryKey: [
+        "id",
+        "singerId",
+        "albumId",
+        "copyrightId",
+        "resourceType",
+        "toneFlag",
+        "totalCount",
+    ],
+    cacheControl: "cache",
+    srcUrl: "https://raw.giteeusercontent.com/Domdkw/MusicFree-migu/raw/master/dist/migu-book.js",
+    supportedSearchType: ["album"],
+    hints: {
+        // 导入歌单浮层上的提示
+        importMusicSheet: [
+            "若只导入了部分歌曲，代表咪咕音乐没有此歌曲的版权，无法播放。其他问题请咨询560952574",
+            "可填入各大音乐平台的分享链接，包括咪咕音乐、QQ等，即可匹配或导入",
+        ],
+        importMusicItem: ["仅限填入咪咕音乐的音乐分享链接"],
+    },
 
-  search,
-  getAlbumInfo,
-  getMediaSource,
-  getLyric,
-  getTopLists,
-  getTopListDetail,
-  getMusicSheetInfo,
-  getRecommendSheetTags,
-  getRecommendSheetsByTag,
-  getMusicComments,
-  importMusicItem,
-  importMusicSheet,
+    search,
+    getAlbumInfo,
+    getMediaSource,
+    getLyric,
+    getTopLists,
+    getTopListDetail,
+    getMusicSheetInfo,
+    getRecommendSheetTags,
+    getRecommendSheetsByTag,
+    getMusicComments,
+    importMusicItem,
+    importMusicSheet,
 };
 //*/
 //console.log(await getRecommendSheetsByTag({id: ''}, 1))
